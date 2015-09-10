@@ -7,7 +7,7 @@
 In this assignment you will write a simple ray tracer. The core requirement is to write a ray tracer that minimally ray traces a sphere from a fixed point of view. To improve your grade you can add rendering features such as mirror reflections, shadows, anti-aliasing, etc. A list of possible improvements is provided below. Other enhancements are possible and will be considered, but it is best to consult the TA/instructor first!!
 
 ## Grading
-At the marking demo session please bring with you a printout with an explicit list of features that you think you have completed and handle it to the TA.
+At the marking demo session please bring with you a printout with an explicit list of features that you think you have completed and handle it to the TA. The grade is saturated at 100%, but you can carry over 10% to any future assignments.
 
 ## Getting started 
 See this page: https://github.com/luckysama/icg/wiki/Compile-ECS354
