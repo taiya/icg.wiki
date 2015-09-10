@@ -16,10 +16,12 @@ See this page: https://github.com/luckysama/icg/wiki/Compile-ECS354
 The program compiles and renders (see [example](http://gfx.uvic.ca/teaching/icg/ass_raytrace/basic.png)): 
 
 - **one sphere**, 
+- Add a **floor** to your scene (i.e. ray-plane intersection),
 - with a given **surface material**,
 - illuminated by a single **light source** 
 - and from a **fixed point of view**.
-- Cast the object's **shadows** in the scene 
+- Cast the object's **shadows** in the scene.
+
 
 
 In the demo session, demonstrate how to change rendering parameters (e.g. light position, color, material parameters). 
@@ -29,7 +31,7 @@ In the demo session, demonstrate how to change rendering parameters (e.g. light 
 
 **Modeling**
 
-- Add a **floor** to your scene (i.e. ray-plane intersection) (2%)
+
 - Create a [Cornell Box](http://gfx.uvic.ca/teaching/icg/ass_raytrace/cornell_box.png) scene (i.e. ray-quad intersection) (no need to have an area light) (5%)
 - Add ability to trace a **triangle mesh** (i.e. ray-triangle intersection and *.obj file format) (15%)
 
