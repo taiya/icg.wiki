@@ -1,0 +1,1 @@
+This page list instructions and resources related to assignments.
