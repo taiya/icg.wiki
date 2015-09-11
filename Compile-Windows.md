@@ -1,1 +1,1 @@
-Compile Windows
+- Install **[Qt Creator 64bits](http://download.qt.io/official_releases/qtcreator/3.5/3.5.0/qt-creator-opensource-windows-x86-3.5.0.exe)**: IDE for C++ and GLSL
