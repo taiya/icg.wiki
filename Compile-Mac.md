@@ -3,7 +3,7 @@ These instructions are to compile from your own mac computer:
 - Install **XCode** (the **g++** compiler and **git** are distributed therein)
 - Install **Command Line Tools for Xcode** (google how as it changes according to your OS version)
 - Install **homebrew**: http://brew.sh (package manager to install libraries)
-
+- Install **Qt Creator**: [link](http://download.qt.io/official_releases/qtcreator/3.5/3.5.0/qt-creator-opensource-mac-x86_64-3.5.0.dmg) IDE for C++ and GLSL 
 Finally we use homebrew to install all dependencies (execute these one by one in terminal): 
 ```
 brew install cmake
