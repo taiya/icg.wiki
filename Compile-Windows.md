@@ -15,6 +15,15 @@ git clone https://github.com/luckysama/icg.git
 
 Once you have your hands on the source code, lets build it. At this stage, you need to decide how you're going to develop your code. If you're using Qt Creator, then skip to [Building with Qt Creator](#qt), otherwise go to [Building with Visual Studio](#vs).
 
+# <a name="qt"></a>Building with Qt Creator
+To build with Qt Creator, do the following:
+
+1. Open Qt Creator.
+2. Select Open Project.
+3. Navigate to where the source code is and select the CMakeLists.txt file that sits inside.
+4. Run CMake.
+5. You can now use Qt Creator to compile your code.
+
 # <a name="vs"></a>Building with Visual Studio
 Open up the CMake gui. This can be found by going to start menu and typing "cmake" (without quotes). Now do the following:
 
@@ -24,15 +33,6 @@ Open up the CMake gui. This can be found by going to start menu and typing "cmak
 4. If everything goes well, then you will see no red messages with ERROR next to them. If this is the case, then click generate.
 5. Go to the build directory and open the file called icg.sln
 6. You can now use Visual Studio to compile and test your code.
-
-# <a name="qt"></a>Building with Qt Creator
-To build with Qt Creator, do the following:
-
-1. Open Qt Creator.
-2. Select Open Project.
-3. Navigate to where the source code is and select the CMakeLists.txt file that sits inside.
-4. Run CMake.
-5. You can now use Qt Creator to compile your code.
 
 # If something goes wrong..
 Please post your problem on the "Issues" pane and we will try to solve it as quickly as possible!
