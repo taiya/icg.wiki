@@ -8,9 +8,10 @@ To get icg running on Windows (7/8/10) you first need to do the following:
 
 Once you have everything installed, you can either download a zip of the code, or clone it. If you're cloning the repository, then fire up a terminal (Git comes included with one, defaults to C:\Users\<username> in Windows 7/8/10) and enter the following command:
 
-`cd path/to/dir`
-
-`git clone https://github.com/luckysama/icg.git`
+```
+cd path/to/dir
+git clone https://github.com/luckysama/icg.git
+```
 
 Once you have your hands on the source code, lets build it. At this stage, you need to decide how you're going to develop your code. If you're using Qt Creator, then skip to [Building with Qt Creator](#qt), otherwise go to [Building with Visual Studio](#vs).
 
