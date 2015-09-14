@@ -8,6 +8,7 @@ Finally we use homebrew to install all dependencies (execute these one by one in
 ```
 brew install cmake
 brew install eigen
+brew install pkgconfig
 brew install homebrew/science/opencv
 ```
 
