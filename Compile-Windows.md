@@ -15,7 +15,7 @@ git clone https://github.com/luckysama/icg.git
 
 Once you have your hands on the source code, lets build it. At this stage, you need to decide how you're going to develop your code. If you're using Qt Creator, then skip to [Building with Qt Creator](#qt), otherwise go to [Building with Visual Studio](#vs).
 
-# <a name="qt"></a>Building with Qt Creator
+# <a name="qt"></a>Building with QtCreator (Recommended)
 To build with Qt Creator, do the following:
 
 1. Open Qt Creator.
