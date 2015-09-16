@@ -152,7 +152,10 @@ public:
 
 ```cpp
 ///========================== Shape.cpp =========================
+#include <iostream>
 #include "Shape.h"
+
+using namespace std;
 
 Shape::Shape(int size){
     /// @attention memory allocated here!!!
