@@ -1,6 +1,7 @@
 ![teaser](http://gfx.uvic.ca/teaching/icg/ass_raytrace/teaser.png)   
 
-###Due: Oct.4 (Sunday), 2015, 11:55 pm, submit on Connex.   
+~~~Due: Oct.4 (Sunday), 2015, 11:55 pm, submit on Connex.~~~
+### New Due Date: Oct 6 11:55pm   
 
 -----------
 ## Description
