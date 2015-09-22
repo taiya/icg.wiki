@@ -1,4 +1,4 @@
-## Download links
+## Direct download links
 Here are the direct download links:
 - [Qt Creator 3.5.0 for Windows (79 MB)](http://download.qt.io/official_releases/qtcreator/3.5/3.5.0/qt-creator-opensource-windows-x86-3.5.0.exe)
 - [Qt Creator 3.5.0 for Linux/X11 32-bit (103 MB)](http://download.qt.io/official_releases/qtcreator/3.5/3.5.0/qt-creator-opensource-linux-x86-3.5.0.run)
