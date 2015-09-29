@@ -1,9 +1,11 @@
-#CSC 305 - Lab 3 - Rasterization
-In this lab we will work on the basic algorithms on rasterization. Rasterization is the process of representing an abstract geometry piece with discrete pixels. We will be looking at two most basic type of geometry today: line segments and triangles.
+#Lab 3 - Rasterization
+In this lab we will work on basic algorithms for rasterization. Rasterization is the process of representing a continuous geometric shape by a set of discrete pixels. We will be looking at two most basic type of geometry today: line segments and triangles.
 
 ## Rasterize a line segment
 
-We use the mid-point algorithm in the text book (p.163-165). First of all, we need to implement the implicit line equation (p.163):
+We will look at the mid-point algorithm in the text book (p.163-165). 
+First of all, we need to implement the implicit line equation (p.163):
+
 ```cpp
 float LineEquation(const vec2 & p0, const vec2 & p1, float x, float y){
     //compute the implicit line equation -- four terms
@@ -18,7 +20,9 @@ float LineEquation(const vec2 & p0, const vec2 & p1, float x, float y){
 }
 ```
 
-Next, we do the **x-incremental loop** to draw the line. When the two end point of the line has a larger difference in the y-direction than the x-direction (i.e. |m|>1), the mid-point algorithm should be operating in a y-incremental way. That part is left for your own practice.
+Next, we do the **x-incremental loop** to draw the line. 
+
+**note:** when the two end point of the line has a larger difference in the y-direction than the x-direction (i.e. |m|>1), the mid-point algorithm should be operating in a y-incremental way. That part is left for your own practice. An assertion error will be generated if this hypothesis is not satisfied.
 
 ```cpp
 assert(lineStart[0]<lineEnd[0]); ///< sorted!
@@ -44,7 +48,8 @@ for (int x = pixelStartX; x < pixelEndX; ++ x){
 }
 ```
 
-## Rasterize a triangle - barycentric coordinates and interpolation
+## Rasterize a triangle - barycentric & interpolation
+
 The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculate the pixel's **barycentric** coordinate, and check if the barycentric coordinates tell us whether the point is inside the triangle. 
 
 We use the algorithm presented in the lecture for calculating the barycentric coordinates: *dividing the area of the triangle by the current pixel point, and compute the ratio of the area of the fragment against the total area of the triangle*
@@ -59,7 +64,9 @@ float triangleArea(const vec2 v0, const vec2 v1, const vec2 v2)
 }
 ```
 
-Next, we go through every pixel in the image and test its barycentric coordinates. We also colour the pixel according to the barycentric coordinate, assuming the three vertices has colour RED, GREEN and BLUE. In this way we can better visualize the variation of the barycentric coordinate values inside of the triangle.
+Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** 
+
+Assume the three triangle vertices are colored in RED, GREEN and BLUE. We can use barycentric coordinate to color any pixel within the triangle, by interpolating the color of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, this interpolation operation will happen automatically within the graphic card driver!!
 
 ```cpp
 float TotalArea = triangleArea(v0, v1, v2);
@@ -76,6 +83,8 @@ for (int row = 0; row < image.rows; ++row) {
             Colour pixel = red() * alpha + green() * beta + blue() * gamma;
             image(row, col) = pixel;
         }
+    }
+}
 ```
 
 ## Aliasing in line rasterization (Figure 9.34 on page 212)
