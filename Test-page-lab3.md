@@ -67,9 +67,8 @@ float triangleArea(const vec2 v0, const vec2 v1, const vec2 v2)
 ```
 
 ### Testing if a pixel is within the triangle with barycentric coordinates
-Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** 
+Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** Since the area is always positive, we only require them to sum up to be one.
 
-[[You are technically missing a check here, see above. Can you think why you are not getting any problem?]]
 
 ```cpp
 float TotalArea = triangleArea(v0, v1, v2);
@@ -83,19 +82,21 @@ for (int row = 0; row < image.rows; ++row) {
 
         if (std::abs( (alpha + beta + gamma) - 1) < 1e-5)
         {
-            Colour pixel = red() * alpha + green() * beta + blue() * gamma;
+            Colour pixel = black(); 
             image(row, col) = pixel;
         }
     }
 }
 ```
-### Coloring a triangle by interpolating with barycentric coordinates
-Assume the three triangle vertices are colored in RED, GREEN and BLUE. We can use barycentric coordinate to color any pixel within the triangle, by interpolating the color of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, 
-this interpolation operation will happen automatically within the graphic card driver!!
+### Colouring a triangle by interpolating with barycentric coordinates
+Assume the three triangle vertices are coloured in RED, GREEN and BLUE. We can use barycentric coordinate to colour any pixel within the triangle, by interpolating the colour of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, 
+this interpolation operation will happen automatically within the graphic card driver.
 
-[[TODO: do things progressively, test inside first, color later (here)! :)]]
+To do this, we simply change the line of code where the pixel colour is being calculated:
 
-[[TODO: can you add a picture like you did for the last section?]]
+```cpp
+Colour pixel = red() * alpha + green() * beta + blue() * gamma;
+```
 
 ## Aliasing in line rasterization (Figure 9.34 on page 212)
 
@@ -112,4 +113,3 @@ for (int lend = 100; lend < 300; lend+=3){
 }
 ```
 ![Aliasing demo image](https://github.com/luckysama/icg/blob/master/images/aliasing.png)
-
