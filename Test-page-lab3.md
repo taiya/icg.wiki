@@ -1,9 +1,8 @@
 #Lab 3 - Rasterization
-In this lab we will work on basic algorithms for rasterization. Rasterization is the process of representing a continuous geometric shape by a set of discrete pixels. We will be looking at two most basic type of geometry today: line segments and triangles.
+In this lab we will work on basic algorithms for rasterization. Rasterization is the process of representing a continuous geometric shape by a set of discrete pixels. We will be looking at two basic geometric primitives: line segments and triangles.
 
 ## Rasterize a line segment
-
-We will look at the mid-point algorithm in the text book (p.163-165). 
+We will implement the **mid-point** algorithm (p.163-165 in the text book). 
 First of all, we need to implement the implicit line equation (p.163):
 
 ```cpp
@@ -48,10 +47,13 @@ for (int x = pixelStartX; x < pixelEndX; ++ x){
 }
 ```
 
+**too easy?** try to modify this code to rasterize a line using the *incremental* algorithm discussed in class!
+
 ## Rasterize a triangle - barycentric & interpolation
 
 The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculate the pixel's **barycentric** coordinate, and check if the barycentric coordinates tell us whether the point is inside the triangle. 
 
+### Computing the barycentric coordinates
 We use the algorithm presented in the lecture for calculating the barycentric coordinates: *dividing the area of the triangle by the current pixel point, and compute the ratio of the area of the fragment against the total area of the triangle*
 
 First, we need a function to calculate the triangle area:
@@ -64,9 +66,10 @@ float triangleArea(const vec2 v0, const vec2 v1, const vec2 v2)
 }
 ```
 
+### Testing if a pixel is within the triangle with barycentric coordinates
 Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** 
 
-Assume the three triangle vertices are colored in RED, GREEN and BLUE. We can use barycentric coordinate to color any pixel within the triangle, by interpolating the color of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, this interpolation operation will happen automatically within the graphic card driver!!
+[[You are technically missing a check here, see above. Can you think why you are not getting any problem?]]
 
 ```cpp
 float TotalArea = triangleArea(v0, v1, v2);
@@ -86,6 +89,13 @@ for (int row = 0; row < image.rows; ++row) {
     }
 }
 ```
+### Coloring a triangle by interpolating with barycentric coordinates
+Assume the three triangle vertices are colored in RED, GREEN and BLUE. We can use barycentric coordinate to color any pixel within the triangle, by interpolating the color of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, 
+this interpolation operation will happen automatically within the graphic card driver!!
+
+[[TODO: do things progressively, test inside first, color later (here)! :)]]
+
+[[TODO: can you add a picture like you did for the last section?]]
 
 ## Aliasing in line rasterization (Figure 9.34 on page 212)
 
