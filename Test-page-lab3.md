@@ -105,7 +105,7 @@ Next, we go through every pixel in the image and test its barycentric coordinate
 
 Please look at figure 9.34 on your text book (page 212).
 
-When we drawing a lot of lines with close but different directions together, interesting aliasing phenomenon happens. Please do the following experiment and see what happens. The details of why this would happen will be explained in the lecture.
+When we drawing a lot of lines with close but different directions together, interesting aliasing phenomenon happens. Please do the following experiment and see what does that like. The details of this problem will be explained in the lecture.
 
 In front of your line drawing routine, add:
 
