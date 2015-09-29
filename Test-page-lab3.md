@@ -3,10 +3,9 @@ In this lab we will work on the basic algorithms on rasterization. Rasterization
 
 ## Rasterize a line segment
 
-We use the mid-point algorithm in the text book (page 163-165). First of all, we need to implement the implicit line equation first (page 163):
+We use the mid-point algorithm in the text book (p.163-165). First of all, we need to implement the implicit line equation (p.163):
 ```cpp
-float LineEquation(const vec2 & p0, const vec2 & p1, float x, float y)
-{
+float LineEquation(const vec2 & p0, const vec2 & p1, float x, float y){
     //compute the implicit line equation -- four terms
     //(y0 - y1) x + (x1 - x0) y + x0y1 -x1y0
 
@@ -19,55 +18,36 @@ float LineEquation(const vec2 & p0, const vec2 & p1, float x, float y)
 }
 ```
 
-Next, we do the x-incremental loop to draw the line. When the two end point of the line has a larger difference in the y-direction than the x-direction, the mid-point algorithm should be operating in a y-incremental way. That part is left for your own practise.
+Next, we do the **x-incremental loop** to draw the line. When the two end point of the line has a larger difference in the y-direction than the x-direction (i.e. |m|>1), the mid-point algorithm should be operating in a y-incremental way. That part is left for your own practice.
 
 ```cpp
-    float xDiff = std::abs(lineStart[0] - lineEnd[0]);
-    float yDiff = std::abs(lineStart[1] - lineEnd[1]);
-    if (xDiff > yDiff)
-    {
-        //going the x-direction
-        //pre-processing the start and end points
-        if (lineStart[0] > lineEnd[0])
-        {
-            //swap
-            vec2 temp = lineStart;
-            lineStart = lineEnd;
-            lineEnd = temp;
-        }
-        int pixelStartX = (int)(lineStart[0]);
-        int pixelStartY = (int)(lineStart[1]);
-        image.ImageCordBound(pixelStartX, pixelStartY);
+assert(lineStart[0]<lineEnd[0]); ///< sorted!
+float xDiff = std::abs(lineStart[0] - lineEnd[0]);
+float yDiff = std::abs(lineStart[1] - lineEnd[1]);
+assert(xDiff > yDiff); ///< HP: |m|<1
 
-        int pixelEndX = (int)(lineEnd[0]);
-        int pixelEndY = (int)(lineEnd[1]);
-        image.ImageCordBound(pixelEndX, pixelEndY);
+int pixelStartX = (int) lineStart[0];
+int pixelStartY = (int) lineStart[1];
+image.ImageCordBound(pixelStartX, pixelStartY);
 
-        //the midpoint algorithm
-        int y = pixelStartY;
-        int yDelta = (pixelEndY - pixelStartY) > 0 ? 1 : -1;
-        for (int x = pixelStartX; x < pixelEndX; ++ x)
-        {
-            image(y, x) = black();
+int pixelEndX = (int) lineEnd[0];
+int pixelEndY = (int) lineEnd[1];
+image.ImageCordBound(pixelEndX, pixelEndY);
 
-            if (LineEquation(lineStart,
-                             lineEnd,
-                             x + 1,
-                             y + 0.5 * yDelta) * yDelta < 0)
-            {
-                y += yDelta;
-            }
-        }
-    } else
-    {
-        //TODO: going the y-direction, increase the y-coordinate 1 by each step
-        
-    }
+//the midpoint algorithm
+int y = pixelStartY;
+int yDelta = (pixelEndY - pixelStartY) > 0 ? 1 : -1;
+for (int x = pixelStartX; x < pixelEndX; ++ x){
+    image(y, x) = black();
+    if(LineEquation(lineStart, lineEnd, x + 1, y + 0.5*yDelta) * yDelta < 0)
+        y += yDelta;
+}
 ```
 
-## Rasterize a triangle
+## Rasterize a triangle - barycentric coordinates and interpolation
+The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculate the pixel's **barycentric** coordinate, and check if the barycentric coordinates tell us whether the point is inside the triangle. 
 
-The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculate that pixel's barycentric coordinate in the triangle, and see if that barycentric coordinate denotes a point inside of the triangle. We use the algorithm presented in the lecture for calculating the barycentric coordinates: dividing the area of the triangle by the current pixel point, and compute the ratio of the area of the fragment against the total area of the triangle.
+We use the algorithm presented in the lecture for calculating the barycentric coordinates: *dividing the area of the triangle by the current pixel point, and compute the ratio of the area of the fragment against the total area of the triangle*
 
 First, we need a function to calculate the triangle area:
 ```cpp
@@ -82,39 +62,35 @@ float triangleArea(const vec2 v0, const vec2 v1, const vec2 v2)
 Next, we go through every pixel in the image and test its barycentric coordinates. We also colour the pixel according to the barycentric coordinate, assuming the three vertices has colour RED, GREEN and BLUE. In this way we can better visualize the variation of the barycentric coordinate values inside of the triangle.
 
 ```cpp
-    float TotalArea = triangleArea(v0, v1, v2);
-    //rasterize the triangle   
-    for (int row = 0; row < image.rows; ++row) {
-        for (int col = 0; col < image.cols; ++col) {
-            vec2 pt(col, row);          
-            float alpha = triangleArea(v1, v2, pt) / TotalArea;
-            float beta = triangleArea(v0, v2, pt) / TotalArea;
-            float gamma = triangleArea(v0, v1, pt) / TotalArea;
+float TotalArea = triangleArea(v0, v1, v2);
+//rasterize the triangle   
+for (int row = 0; row < image.rows; ++row) {
+    for (int col = 0; col < image.cols; ++col) {
+        vec2 pt(col, row);          
+        float alpha = triangleArea(v1, v2, pt) / TotalArea;
+        float beta = triangleArea(v0, v2, pt) / TotalArea;
+        float gamma = triangleArea(v0, v1, pt) / TotalArea;
 
-            if (std::abs( (alpha + beta + gamma) - 1) < 1e-5)
-            {
-                Colour pixel = red() * alpha + green() * beta + blue() * gamma;
-                image(row, col) = pixel;
-            }
+        if (std::abs( (alpha + beta + gamma) - 1) < 1e-5)
+        {
+            Colour pixel = red() * alpha + green() * beta + blue() * gamma;
+            image(row, col) = pixel;
+        }
 ```
 
-## Aliasing in drawing lines
+## Aliasing in line rasterization (Figure 9.34 on page 212)
 
-Please look at figure 9.34 on your text book (page 212).
+When we drawing a lot of lines with close but different directions together, interesting aliasing phenomena take place. Perform the following experiment to verify this effect. The reasons behind this problem will be explained in the lecture. 
 
-When we drawing a lot of lines with close but different directions together, interesting aliasing phenomenon happens. Please do the following experiment and see what does that like. The details of this problem will be explained in the lecture.
-
-In front of your line drawing routine, add:
+We want to draw multiple lines, so, wrap your line drawing code as follows:
 
 ```cpp
- for (int lend = 100; lend < 300; lend+=3)
-    {
-        lineEnd[1] = lend;
-```
-
-after your line drawing routine, close this for loop by adding a right bracelet:
-
-```cpp
+for (int lend = 100; lend < 300; lend+=3){
+    lineEnd[1] = lend;
+    /// 
+    /// Your line drawing function here
+    ///
 }
 ```
 ![Aliasing demo image](https://github.com/luckysama/icg/blob/master/images/aliasing.png)
+
