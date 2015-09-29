@@ -1,5 +1,5 @@
 #Lab 3 - Rasterization
-In this lab we will work on basic algorithms for rasterization. Rasterization is the process of representing a continuous geometric shape by a set of discrete pixels. We will be looking at two basic geometric primitives: line segments and triangles.
+In this lab we will work on basic algorithms for rasterization. Rasterization is the process of representing a continuous geometric shape by a set of discrete pixels. We will be looking at how to rasterize two basic geometric primitives: the line segment and the triangle.
 
 ## Rasterize a line segment
 We will implement the **mid-point** algorithm (p.163-165 in the text book). 
@@ -51,10 +51,10 @@ for (int x = pixelStartX; x < pixelEndX; ++ x){
 
 ## Rasterize a triangle - barycentric & interpolation
 
-The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculate the pixel's **barycentric** coordinate, and check if the barycentric coordinates tell us whether the point is inside the triangle. 
+The triangle is rasterized using a simple algorithm: we go through every pixel in the image, calculating the pixel's **barycentric** coordinate, and checking if the point is inside the triangle. 
 
 ### Computing the barycentric coordinates
-We use the algorithm presented in the lecture for calculating the barycentric coordinates: *dividing the area of the triangle by the current pixel point, and compute the ratio of the area of the fragment against the total area of the triangle*
+We use the algorithm presented in the lecture for calculating the barycentric coordinates: *dividing the area of the triangle by the current pixel point, and compute the ratio of the area of each fragment against the total area of the triangle*
 
 First, we need a function to calculate the triangle area:
 ```cpp
@@ -67,7 +67,7 @@ float triangleArea(const vec2 v0, const vec2 v1, const vec2 v2)
 ```
 
 ### Testing if a pixel is within the triangle with barycentric coordinates
-Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** Since the area is always positive, we only require them to sum up to be one.
+Next, we go through every pixel in the image and test its barycentric coordinates: **they must be all positive and they must sum up to one for a point to be inside the triangle!** Since the area is always positive, we only require their summation to be one.
 
 
 ```cpp
@@ -89,8 +89,8 @@ for (int row = 0; row < image.rows; ++row) {
 }
 ```
 ### Colouring a triangle by interpolating with barycentric coordinates
-Assume the three triangle vertices are coloured in RED, GREEN and BLUE. We can use barycentric coordinate to colour any pixel within the triangle, by interpolating the colour of its vertices. This allows us to visualize the variation of the barycentric coordinates inside of the triangle. In **OpenGL**, discussed later in the course, 
-this interpolation operation will happen automatically within the graphic card driver.
+Assume the three triangle vertices are coloured in RED, GREEN and BLUE. We can use barycentric coordinate to colour any pixel within the triangle, by interpolating the colour of its vertices. This allows us to visualize the variation of the barycentric coordinates inside the triangle. In **OpenGL**, discussed later in the course, 
+this interpolation will happen automatically within the graphic card driver.
 
 To do this, we simply change the line of code where the pixel colour is being calculated:
 
@@ -102,7 +102,7 @@ Colour pixel = red() * alpha + green() * beta + blue() * gamma;
 
 ## Aliasing in line rasterization (Figure 9.34 on page 212)
 
-When we drawing a lot of lines with close but different directions together, interesting aliasing phenomena take place. Perform the following experiment to verify this effect. The reasons behind this problem will be explained in the lecture. 
+When we drawing a lot of lines with close but different directions together, interesting aliasing phenomena take place. Try the following experiment to verify this effect. The reasons behind this problem will be explained in the lecture. 
 
 We want to draw multiple lines, so, wrap your line drawing code as follows:
 
