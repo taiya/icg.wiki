@@ -1,5 +1,5 @@
-#Lab 2 - Rasterization
-CSC305 - Sept 30, 2015
+#CSC 305 - Lab 3 - Rasterization
+Sept 30, 2015
 University of Victoria
 
 In this lab we will work on the basic algorithms on rasterization. Rasterization is the process of representing an abstract geometry piece with discrete pixels. We will be looking at two most basic type of geometry today: line segments and triangles.
@@ -120,3 +120,4 @@ after your line drawing routine, close this for loop by adding a right bracelet:
 ```cpp
 }
 ```
+![Aliasing demo image](https://github.com/luckysama/icg/blob/master/images/aliasing.png)
