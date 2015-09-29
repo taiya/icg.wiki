@@ -98,6 +98,8 @@ To do this, we simply change the line of code where the pixel colour is being ca
 Colour pixel = red() * alpha + green() * beta + blue() * gamma;
 ```
 
+![Colour triangle demo image](https://github.com/luckysama/icg/blob/master/images/colortriangle.png)
+
 ## Aliasing in line rasterization (Figure 9.34 on page 212)
 
 When we drawing a lot of lines with close but different directions together, interesting aliasing phenomena take place. Perform the following experiment to verify this effect. The reasons behind this problem will be explained in the lecture. 
