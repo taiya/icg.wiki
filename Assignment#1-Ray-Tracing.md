@@ -16,12 +16,12 @@ See this page: https://github.com/luckysama/icg/wiki/Compile-ECS354
 ## Basic Functionality (70%)
 The program compiles and renders (see [example](http://gfx.uvic.ca/teaching/icg/ass_raytrace/basic.png)): 
 
-- **one sphere**, 
-- Add a **floor** to your scene (i.e. ray-plane intersection),
-- with a given **surface material**,
+- **one sphere**,
+- the **floor** of your scene (i.e. ray-plane intersection)
+- with a given **surface material** (i.e. Phong shading model)
 - illuminated by a single **light source** 
-- and from a **fixed point of view**.
-- Cast the object's **shadows** in the scene.
+- and from a **fixed point of view**
+- Cast the object's **shadows** in the scene
 
 
 
