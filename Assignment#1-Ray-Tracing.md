@@ -40,7 +40,7 @@ In the demo session, demonstrate how to change rendering parameters (e.g. light 
 
 - Develop a **reflective** material for the sphere (10%)
 - Develop a **refractive** material for the sphere (5%)
-- Ability to add a **texture** to your geometry (5%)
+- Ability to add a **texture** to your geometry (5%: 2% checkerboard +3% from image)
 - Implement alternative **lights** types (e.g. area light) (10%)
 - Cast more rays to **anti-alias** the image (5%)
 
