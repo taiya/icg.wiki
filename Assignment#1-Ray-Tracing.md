@@ -24,7 +24,7 @@ The program compiles and renders (see [example](http://gfx.uvic.ca/teaching/icg/
 In the demo session, demonstrate how to change rendering parameters (e.g. light position, color, material parameters). 
 **note:** no user-interface is required, during the demo simply modify the sources and re-compile/run.
   
-## Advanced functionality
+## Advanced Functionality
 
 **Modeling**
 
