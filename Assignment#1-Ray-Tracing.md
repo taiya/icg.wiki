@@ -1,6 +1,5 @@
 ![teaser](http://gfx.uvic.ca/teaching/icg/ass_raytrace/teaser.png)   
 
-## Description
 In this assignment you will write a simple ray tracer. The core requirement is to write a ray tracer that minimally ray traces a sphere from a fixed point of view. To improve your grade you can add rendering features such as mirror reflections, shadows, anti-aliasing, etc. A list of possible improvements is provided below. Other enhancements are possible and will be considered, but it is best to consult the TA/instructor first!!
 
 ## Getting started 
