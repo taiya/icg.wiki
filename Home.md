@@ -1,4 +1,4 @@
-# Introduction to Computer Graphics - CSC 305
+# Introduction to Computer Graphics
 This course provides an introduction to the field of Computer Graphics with a focus on image synthesis. We will cover the basic mathematical concepts, such as 2D and 3D transformations, examine the interaction of light with geometry to derive suitable shading models, and discuss rendering algorithms such as ray tracing and rasterization. We will investigate how these fundamental components are integrated in current graphics processors and study the corresponding programming APIs. Students will experiment with modern graphics programming and build small demos in C++ and OpenGL (w/ GLSL). 
 
 ## Learning outcomes
