@@ -28,8 +28,8 @@ By the end of the course, the student will be able to:
 - ["Fundamentals of Computer Graphics" (**3rd Edition**)](http://www.amazon.ca/Fundamentals-Computer-Graphics-Peter-Shirley/dp/1568814690), Peter Shirley and Steve Marschner, A.K. Peters, ISBN: 978-1-56881-469-8
 - [GLFW 2.7 Documentation](glfw27_docs.pdf)
 - [OpenGL Programming Guide - 8th edition](http://www.ics.uci.edu%2F~gopi%2FCS211B%2Fopengl_programming_guide_8th_edition.pdf)
-- [OpenGL 3.2 Quick Reference Guide]()
-- 
+- [OpenGL 3.2 Quick Reference Guide](https://www.google.ca/url?sa=t&rct=j&q=&esrc=s&source=web&cd=1&cad=rja&uact=8&ved=0CB0QFjAAahUKEwju2tGNmqzIAhWj2aYKHTwvBaU&url=https%3A%2F%2Fwww.khronos.org%2Ffiles%2Fopengl-quick-reference-card.pdf&usg=AFQjCNFWTAPSL8MAeVJV-QQusghz9c4H8w&sig2=c4wtM5wW9HOJn23wuUX0wQ)
+- [OpenGL 3.2 Reference Pages](https://www.opengl.org/sdk/docs/man3)
 
 ## Assignments
 
