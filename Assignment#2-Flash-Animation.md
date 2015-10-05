@@ -1,10 +1,10 @@
 ![teaser](hw_flash/halloween.png)
 
 ## Description
-In this assignment you will create a simple 2D application in OpenGL. A simple flash animation is shown in [this video](hw_flash/halloween.mp4). The core requirement is to write a system that allows you to edit a Bezier polygon and draw a simple shape. To improve your grade you can add more features as mentioned in the list below. For operations involving convolutions you can either perform them on CPU or GPU (CPU implementation will be worth less).
+In this assignment you will create a simple 2D application in OpenGL. A simple flash animation is shown in [this video](hw_flash/halloween.mp4). The core requirement is to write a system that allows you to edit a Bezier polygon and draw a simple shape. To improve your grade you can add more features as mentioned in the list below. For operations involving convolutions you can either perform them on the CPU or the GPU (but CPU implementation will be worth less points!).
 
-## Getting started 
-[[ mention OpenGL 3.2 and graphic cards ]]
+## Getting started
+Simply pull the new code from the course git repository. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running!
 
 ## Basic functionality (70%)
 - editing system for bezier polygons (position + tangents)
