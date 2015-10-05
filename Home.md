@@ -23,11 +23,13 @@ By the end of the course, the student will be able to:
 - Texture mapping
 - Procedural modeling 
 
-## Textbook
+## Textbook & Documentation
 
-["Fundamentals of Computer Graphics" (**3rd Edition**)](http://www.amazon.ca/Fundamentals-Computer-Graphics-Peter-Shirley/dp/1568814690)
+- ["Fundamentals of Computer Graphics" (**3rd Edition**)](http://www.amazon.ca/Fundamentals-Computer-Graphics-Peter-Shirley/dp/1568814690)
 Peter Shirley, Steve Marschner
 A.K. Peters, ISBN: 978-1-56881-469-8
+
+- [GLFW 2.7 Documentation](glfw27_docs.pdf)
 
 ## Assignments
 
