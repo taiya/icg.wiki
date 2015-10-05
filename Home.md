@@ -25,11 +25,11 @@ By the end of the course, the student will be able to:
 
 ## Textbook & Documentation
 
-- ["Fundamentals of Computer Graphics" (**3rd Edition**)](http://www.amazon.ca/Fundamentals-Computer-Graphics-Peter-Shirley/dp/1568814690)
-Peter Shirley, Steve Marschner
-A.K. Peters, ISBN: 978-1-56881-469-8
-
+- ["Fundamentals of Computer Graphics" (**3rd Edition**)](http://www.amazon.ca/Fundamentals-Computer-Graphics-Peter-Shirley/dp/1568814690), Peter Shirley and Steve Marschner, A.K. Peters, ISBN: 978-1-56881-469-8
 - [GLFW 2.7 Documentation](glfw27_docs.pdf)
+- [OpenGL Programming Guide - 8th edition](http://www.ics.uci.edu%2F~gopi%2FCS211B%2Fopengl_programming_guide_8th_edition.pdf)
+- [OpenGL 3.2 Quick Reference Guide]()
+- 
 
 ## Assignments
 
