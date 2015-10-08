@@ -32,7 +32,6 @@ Note many operations can either be performed on the CPU or the GPU (CPU/GPU poin
 - **save** your animation as a MOV/AVI
   - just use some screen capture software (1%)
   - dump framebuffer as png/jpeg images then *load image sequence* (2%) 
-- why not have a little bit of **physics** (gravity, collision, etc..) (5%)
 - build a system that allows animation **key-framing** editing (10%)
 - **let it snow!!** particles, geometry shaders and sprites (5%) 
 
@@ -42,6 +41,6 @@ Note many operations can either be performed on the CPU or the GPU (CPU/GPU poin
 - software **documentation** (comments) (1%) 
 
 ## Getting started
-Simply pull the new code from the course git repository, **use the introglsl folder as your starting point**. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
+Simply pull from the  git repository, **use the introglsl folder as your starting point**. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
 
 **Suggestion:** start the assignment by animating a few simple triangles (e.g. the wing of the bat can be approximated by triangles). Later you can replace these with Bezier curves, polygons and textures.
