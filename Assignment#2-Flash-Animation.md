@@ -32,13 +32,16 @@ Note many operations can either be performed on the CPU or the GPU (CPU/GPU poin
 - **save** your animation as a MOV/AVI
   - just use some screen capture software (1%)
   - dump framebuffer as png/jpeg images then *load image sequence* (2%) 
-- build a system that allows animation **key-framing** editing (10%)
 - **let it snow!!** particles, geometry shaders and sprites (5%) 
+- build a system that allows animation **key-framing** editing (10%)
 
-### Software Engineering
+**Software Engineering**
 - code **quality** (e.g. organization, Object Oriented programming) (1%)
 - use of **git** repository (i.e. frequent commits with quality log messages) (1%)
 - software **documentation** (comments) (1%) 
+
+***Open for suggestions!!***
+Let me know if you have anything you'd like to try but I forgot to mention.
 
 ## Getting started
 Simply pull from the  git repository, **use the introglsl folder as your starting point**. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
