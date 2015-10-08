@@ -1,23 +1,46 @@
 ![teaser](hw_flash/halloween.png)
 
 ## Description
-In this assignment you will create a simple 2D application in OpenGL. A simple flash animation is shown in [this video](hw_flash/halloween.mp4). The core requirement is to write a system that allows you to edit a Bezier polygon and draw a simple shape. To improve your grade you can add more features as mentioned in the list below. For operations involving convolutions you can either perform them on the CPU or the GPU (but CPU implementation will be worth less points!).
-
-## Getting started
-Simply pull the new code from the course git repository. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
+In this assignment you will create a simple OpenGL 2D application to create a flash animation *like* the one shown in [this video](hw_flash/halloween.mp4). The animation *does not* have to necessarily be what is in the video... be creative!
 
 ## Basic functionality (70%)
-- editing system for bezier polygons (position + tangents)
-- one bezier animation path (translates objects around scene)
+The basics can be implemented in two separate executables (to simplify your life) 
+
+1. the first is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
+2. the second you will use geometry & transformations to create a small animation (start with triangles, later use Bezier)
+
+In more detail:
+- editor that allows to modify positions and tangents of Bezier curve.
 - one level of transformation hierarchy (e.g. flapping wings)
+- one Bezier animation path (e.b. translate/rotate/scale bat around scene)
 
 ## Advanced Functionality
+Note many operations can either perform them on the CPU or the GPU (CPU implementations are worth less points and CPU/GPU points for the same feature **do not** cumulate).
 
 ### Modeling 
-- generate the sun with a Gaussian convolution (see teaser)
-- anti-alias your animation
+- generate the sun by using a Gaussian convolution with a sphere (like in the teaser image) (1% CPU, 3% GPU)
+- rasterize the bezier curve into a polygon (trace boundary then use parity check) (5%)
+- use textures with *alpha-blending* (e.g. the wing is just a textured quad where some of the pixels are just transparent) (2%)
+- efficient Bezier evaluation (recursive split rule) (2%)
+
+### Effects
+- anti-alias each frame of your animation (clearly you cannot use GL_MULTISAMPLE) (3% CPU, 5% GPU)
+- motion blur objects (no global motion blur) (2%)
 
 ### Animation
-- easy in/out for the animation path
-- build a system for key-framing your animation
-- use a little bit of physics (collision, gravity, etc..)
+- arc-length parameterization of motion trajectories (2%)
+- easy in/out for the animation path (1%)
+- save your animation as a MOV/AVI (1%)
+- why not have a *little* bit of physics (gravity, collision, etc..) (5%)
+- build a system that allows animation **key-framing** editing (10%)
+- Let it snow!! particles, geometry shaders and sprites (5%) 
+
+### Software Engineering
+- code **quality** (e.g. organization, Object Oriented programming) (1%)
+- use of **git** repository (i.e. frequent commits with quality log messages) (1%)
+- software **documentation** (comments) (1%) 
+
+## Getting started
+Simply pull the new code from the course git repository, **use the introglsl folder as your starting point**. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
+
+**Suggestion:** start the assignment by animating a few simple triangles (e.g. the wing of the bat can be approximated by triangles). Later you can replace these with Bezier curves, polygons and textures.
