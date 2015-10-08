@@ -20,7 +20,7 @@ Note many operations can either be performed on the CPU or the GPU (CPU/GPU poin
 - rasterize the **bezier** curve into a polygon (trace boundary then use parity check) (5%)
 - use **textures** with alpha-blending (e.g. the wing is just a textured quad where some of the pixels are just transparent) (2%)
 - efficient Bezier evaluation (**recursive** split rule) (2%)
-- use tessellation shaders to draw bezier curves (5%)
+- use tessellation shaders to draw bezier curves efficiently (5%)
 
 **Effects**
 - **anti-alias** each frame of your animation (clearly you cannot use GL_MULTISAMPLE) (3% CPU, 5% GPU)
