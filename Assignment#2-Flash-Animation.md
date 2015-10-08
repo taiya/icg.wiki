@@ -6,13 +6,11 @@ In this assignment you will create a simple OpenGL 2D application to create a fl
 ## Basic functionality (70%)
 The basics can be implemented in two separate executables (to simplify your life) 
 
-1. the first is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
-2. the second you will use geometry & transformations to create a small animation (start with triangles, later use Bezier)
-
-In more detail:
-- editor that allows to modify positions and tangents of Bezier curve.
-- one level of transformation hierarchy (e.g. flapping wings)
-- one Bezier animation path (e.b. translate/rotate/scale bat around scene)
+1. the first involves the use geometry & transformations to create a small animation (start with triangles, later use Bezier)
+  - one level of transformation hierarchy (e.g. flapping wings)
+  - one animation path (e.g. translation/rotation/scale of bat around scene)
+2. the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
+   - editor that allows to modify handle positions and tangents.
 
 ## Advanced Functionality
 Note many operations can either perform them on the CPU or the GPU (CPU implementations are worth less points and CPU/GPU points for the same feature **do not** cumulate).
@@ -32,7 +30,7 @@ Note many operations can either perform them on the CPU or the GPU (CPU implemen
 - easy in/out for the animation path (1%)
 - save your animation as a MOV/AVI (1%)
 - why not have a *little* bit of physics (gravity, collision, etc..) (5%)
-- build a system that allows animation **key-framing** editing (10%)
+- build a system that allows animation *key-framing* editing (10%)
 - Let it snow!! particles, geometry shaders and sprites (5%) 
 
 ### Software Engineering
