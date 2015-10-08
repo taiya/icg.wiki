@@ -13,7 +13,7 @@ The basics can be implemented in two separate executables (to simplify your life
    - editor that allows to change Bezier handle positions and tangents.
 
 ## Advanced Functionality
-Note many operations can either perform them on the CPU or the GPU (CPU implementations are worth less points and CPU/GPU points for the same feature **do not** cumulate).
+Note many operations can either be performed on the CPU or the GPU (CPU/GPU points for the same feature **do not** cumulate).
 
 **Modeling** 
 - generate content with **convolutions** (see sun halo in teaser image) (1% CPU, 2% separable filter and 3% GPU)
