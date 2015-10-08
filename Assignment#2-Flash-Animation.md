@@ -10,27 +10,29 @@ The basics can be implemented in two separate executables (to simplify your life
   - one level of transformation hierarchy (e.g. flapping wings)
   - one animation path (e.g. translation/rotation/scale of bat around scene)
 2. the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
-   - editor that allows to modify handle positions and tangents.
+   - editor that allows to change Bezier handle positions and tangents.
 
 ## Advanced Functionality
 Note many operations can either perform them on the CPU or the GPU (CPU implementations are worth less points and CPU/GPU points for the same feature **do not** cumulate).
 
-### Modeling 
+**Modeling** 
 - generate the sun by using a Gaussian convolution with a sphere (like in the teaser image) (1% CPU, 3% GPU)
 - rasterize the bezier curve into a polygon (trace boundary then use parity check) (5%)
 - use textures with *alpha-blending* (e.g. the wing is just a textured quad where some of the pixels are just transparent) (2%)
 - efficient Bezier evaluation (recursive split rule) (2%)
 
-### Effects
+**Effects**
 - anti-alias each frame of your animation (clearly you cannot use GL_MULTISAMPLE) (3% CPU, 5% GPU)
 - motion blur objects (no global motion blur) (2%)
 
-### Animation
+**Animation**
 - arc-length parameterization of motion trajectories (2%)
 - easy in/out for the animation path (1%)
-- save your animation as a MOV/AVI (1%)
+- **save** your animation as a MOV/AVI
+  - (1%) just use some screen capture software
+  - (2%) dump framebuffer as png/jpeg images then *load image sequence* 
 - why not have a *little* bit of physics (gravity, collision, etc..) (5%)
-- build a system that allows animation *key-framing* editing (10%)
+- build a system that allows animation **key-framing** editing (10%)
 - Let it snow!! particles, geometry shaders and sprites (5%) 
 
 ### Software Engineering
