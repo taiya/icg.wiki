@@ -6,10 +6,10 @@ In this assignment you will create a simple OpenGL 2D application to create a fl
 ## Basic functionality (70%)
 The basics can be implemented in two separate executables (to simplify your life) 
 
-1. the first uses simple geometry & transformations to create a small animation (start with triangles, later use Bezier)
+- the first uses simple geometry & transformations to create a small animation (start with triangles, later use Bezier)
   - one level of transformation hierarchy (e.g. flapping wings)
   - one animation path (e.g. translation/rotation/scale of bat around scene)
-2. the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
+- the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
    - editor that allows to change Bezier handle positions and tangents.
 
 ## Advanced Functionality
