@@ -41,3 +41,6 @@ Please post your problem on the "Issues" pane and we will try to solve it as qui
 The advantage of using Visual Studio is that you can use its debugger to quickly correct any errors you might make. If you're already familiar with C++ (particularly with C++11), then the following is of importance to you:
 
 - MSVC 12 (the version of the C++ compiler that comes with Visual Studio 2013) does **not** fully support C++11. For a list of all supported/unsupported features, look **[here](https://msdn.microsoft.com/en-CA/library/hh567368(v=vs.120).aspx)**. For the most part this is not a problem, but it is something to keep in mind.
+
+- Oct, 18, 2015: Please see this issue page if you have more errors with MSVC 12 (Visual Studio 2013)
+[https://github.com/luckysama/icg/issues/6]
