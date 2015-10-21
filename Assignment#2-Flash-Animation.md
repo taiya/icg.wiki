@@ -11,6 +11,7 @@ The basics can be implemented in two separate executables (to simplify your life
   - one animation path (e.g. translation/rotation/scale of bat around scene)
 - the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
    - editor that allows to change Bezier handle positions and tangents.
+- (drawing text is not required, but you can just load simple texture for it if you want)
 
 ## Advanced Functionality
 Note many operations can either be performed on the CPU or the GPU (CPU/GPU points for the same feature **do not** cumulate).
