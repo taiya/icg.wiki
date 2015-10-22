@@ -19,7 +19,7 @@ Note many operations can either be performed on the CPU or the GPU (CPU/GPU poin
 **Modeling** 
 - generate content with **convolutions** (see sun halo in teaser image) (1% CPU, 2% separable filter, 3% GPU, 4% separable filters on GPU)
 - rasterize the **bezier** curve into a polygon (trace boundary then use parity check) (5%)
-- triangulate a bezier polygon with trapezoidal decomposition (5%)
+- [[triangulate a bezier polygon with trapezoidal decomposition (5%)]]
 - use **textures** with alpha-blending (e.g. the wing is just a textured quad where some of the pixels are just transparent) (2%)
 - efficient Bezier evaluation (**recursive** deCastlejau split rule) (2%)
 - use **tessellation** shaders (OpenGL4 only) to draw bezier curves efficiently (5%)
