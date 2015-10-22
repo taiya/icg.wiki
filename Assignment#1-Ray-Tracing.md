@@ -47,7 +47,7 @@ In the demo session, demonstrate how to change rendering parameters (e.g. light 
 ## Getting started 
 [How to compile on the lab machines](Compile-ECS354)
 
-# TODO - feedback received by TA
+# [[TODO - feedback received by TA]]
 - Debugging: especially with many effects enabled in the ray-tracer, generating each image takes a long time, and to debug with just printf (or cout << ) is very difficult.
 - SE: when they start to write many effect its difficult to organize all codes properly in an object-oriented style. Many people had a very long main() function, and after they make some changes into their own code its impossible to remember where and what was that change. 
 - Reflections: this seems to be the most difficult part to debug.
