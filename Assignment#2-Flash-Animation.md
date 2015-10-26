@@ -8,7 +8,7 @@ The basics can be implemented in two separate executables (to simplify your life
 
 - the first uses simple geometry & transformations to create a small animation (start with triangles, later use Bezier)
   - one level of transformation hierarchy (e.g. flapping wings)
-  - one animation path (e.g. translation/rotation/scale of bat around scene)
+  - one animation [[bezier]] path (e.g. translation/rotation/scale of bat around scene)
 - the second is for editing Bezier curves (number of vertices and initial layout can be hard-coded).
    - editor that allows to change Bezier handle positions and tangents.
 - (drawing text is not required, but you can just load simple texture for it if you want)
