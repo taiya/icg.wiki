@@ -22,9 +22,10 @@ Be cautious about how you set up your textures and what texture formats you use.
 ## Advanced
 - **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
 - **(easy)** use other combinations of noise functions to get more interesting terrains (see these examples for [**hybrid** multifractal](HW3/hybrid_multifractal.png) and [**ridged** multifractal](HW3/ridged_multifractal.png))
-- **(easy)** implement and experiment variations like **Simplex Noise** or **Worley Noise**.
-- **(medium)** compute the **fBm on the GPU** (fshader + framebuffer)
-- **(medium)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
+- **(easy)** implement and experiment variations like **Simplex Noise** or **Worley Noise**
+- **(medium)** compute the fBm **noise on the GPU** (fshader + framebuffer)
+- **(medium)** use noise functions to generate clouds (and integrate participating media in fshader)
+- **(hard)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
 - **(hard)** use L-systems to add **trees** to your terrain
 - **(hard++)** make an **infinite** terrain (generate new tiles on demand, require GPU noise)
 - **(suicidal)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
