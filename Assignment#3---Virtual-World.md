@@ -40,7 +40,7 @@ For these advanced tasks, this textbook might also come useful to you:
 ## Basic
 - add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
 - use the tile-able textures (shown above) to **texture your terrain**. In the fshader you can use the normal of a fragment (slope of terrain) and its height to decide which textures to blend. For example, snow does not deposit on very steep slopes, and happens only at a certain height. (Download *.tga: [grass](HW3/textures/grass.tga), [rock](HW3/textures/rock.tga), [sand](HW3/textures/sand.tga), [snow](HW3/textures/snow.tga), [water](HW3/textures/water.tga))
-- surround your scene with a cube, and texture this cube to **color the sky** of your scene. [Here](HW3/textures/skybox.jpg) you can download a texture map (note it's a jpg to be converted to targa, you can find others online).
+- surround your scene with a cube, and texture this cube to **color the sky** of your scene. [Here](HW3/textures/skybox.jpg) you can download a texture map (note it's a jpg to be converted to targa, you can find others online). You will have to write UV texture coordinates in your C++ code so to map faces of the cube to the correct portion of the image/texture.
 
 ## Advanced
 - **(easy)** use an OpenGL [**CubeMap**](https://www.opengl.org/wiki/Cubemap_Texture) to texture the sky and get rid of [artifacts](HW3/sky_artifacts.jpg) caused by discontinuities in the UV parameterization.
