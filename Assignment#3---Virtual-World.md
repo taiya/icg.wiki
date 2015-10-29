@@ -2,8 +2,8 @@
 
 You will use **procedural methods** to generate a virtual world. This goal can be subdivided into three parts:
 - geometry (procedural generation on either CPU or GPU)
-- rendering (terrain shading, texturing, deferred rendering) [[ - coming on Nov. 8th]]
-- animation (camera animation, particle systems, etc..) [[ - coming on Nov. 15th]]
+- rendering (terrain shading, texturing, deferred rendering) [[ - finalized on Nov. 1st]]
+- animation (camera animation, particle systems, etc..) [[ - finalized on Nov. 1st]]
 
 The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. A real time world having a visual quality as shown in the teaser image above will award you an **A+**.
 
@@ -55,8 +55,8 @@ For these advanced tasks, this textbook might also come useful to you:
 ## Advanced
 - **(easy)** implement an FPS camera (Z-position of camera is determined by local terrain height)
 - **(easy)** draw a 3D **bezier** curve in your scene
-- **(easy)** use bezier curves to animate a camera path (one for origin, for for at of lookAt matrix)
-- **(medium)** arc-length parameterize your camera curve, then use ease in/out to avoid abrupt starts/stops; concatenate multiple curves to show off your results. 
+- **(easy)** use a bezier curve to **animate the camera** path (in the lookAt function, evaluate one bezier curve to know the position of your camera, and another to know what you are looking at)
+- **(medium)** parametrize your camera path with **arc-length** (i.e. uniform speed) and use **ease in/out** to avoid abrupt starts/stops; concatenate multiple curves to show off your virtual world. 
 - **(medium)** use a **displacement map** to offset the position of vertices for the water plane (over time). The displacement can be computed numerically, as waves are nothing but a summation of periodic functions. [[add tutorial link or video example here]]
 - **(medium)** implement and **arcball** camera controller (double click to center scene about the mouse)
 - **(medium)** make it **snow**! use particles and billboards to animate 3D snow  
