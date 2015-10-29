@@ -5,7 +5,7 @@ You will use **procedural methods** to generate a virtual world. This goal can b
 - rendering (terrain shading, texturing, deferred rendering) [[ - finalized on Nov. 1st]]
 - animation (camera animation, particle systems, etc..) [[ - finalized on Nov. 1st]]
 
-The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. A real time world having a visual quality as shown in the teaser image above will award you an **A+**.
+The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B-**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. A real time world having a visual quality as shown in the teaser image above will award you an **A+**.
 
 # Geometry
 ![HW3/geometry.jpg](HW3/geometry.jpg)
