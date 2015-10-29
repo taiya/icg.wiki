@@ -1,0 +1,63 @@
+![teaser](HW3/teaser.jpg)
+
+You will use **procedural methods** to generate a virtual world. This goal can be subdivided into three parts:
+- geometry (procedural generation on either CPU or GPU)
+- rendering (terrain shading, texturing, deferred rendering) [[ - coming on Nov. 8th]]
+- animation (camera animation, particle systems, etc..) [[ - coming on Nov. 15th]]
+
+The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. A real time world having a visual quality as shown in the teaser image above will award you an **A+**.
+
+# Geometry
+![teaser](HW3/geometry.png)
+
+Be cautious about how you set up your textures and what texture formats you use. Default OpenGL textures are also clamped to [0, 1]. You likely want to use unbounded floating point textures, e.g., GLR32F for our height-map. Make sure to pick the right format with the correct number of parameters!
+
+## Basic
+- create a triangular **mesh** for a quad on z=0 (compute a ```float[]``` on CPU, then upload vertex array to GPU). You cannot reuse what I gave you to load a mesh from file. Create the vertex and index buffer manually, and use ```GL_PRIMITIVE_RESTART``` to create strips of triangles (one per row).
+- generate perlin noise on CPU and upload it to a texture ([[in the upcoming lab session]])
+- generate a **fBm** texture (read [this](HW3/musgrave_00.pdf) **tutorial** on fractal Brownian motion)
+- setup ModelViewProjection matrices (C++) to display your 3D scene
+- use your fBm texture as a **displacement** map for your mesh (vshader)
+- **color** terrain according to height (fshader, use a 1D texture)
+
+## Advanced
+- **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
+- **(easy)** use other combinations of noise functions to get more interesting terrains (see these examples for [**hybrid** multifractal](HW3/hybrid_multifractal.png) and [**ridged** multifractal](HW3/ridged_multifractal.png))
+- **(easy)** implement and experiment variations like **Simplex Noise** or **Worley Noise**.
+- **(medium)** compute the **fBm on the GPU** (fshader + framebuffer)
+- **(medium)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
+- **(hard)** use L-systems to add **trees** to your terrain
+- **(hard++)** make an **infinite** terrain (generate new tiles on demand, require GPU noise)
+- **(suicidal)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
+- **(???)** let the instructor know if there is something different you'd like to try!
+
+For these advanced tasks, this textbook might also come useful to you:
+```Texturing and Modeling, Third Edition: A Procedural Approach (The Morgan Kaufmann Series in Computer Graphics) 3rd Edition by David S. Ebert (Author), F. Kenton Musgrave (Author), Darwyn Peachey (Author), Ken Perlin (Author), Steve Worley (Author)```
+
+# Rendering [[DRAFT]]
+![rendering](HW3/textures_terrain.jpg)
+
+## Basic
+- add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
+- use the tile-able textures (shown above) to **texture your terrain**. In the fshader you can use the normal of a fragment (slope of terrain) and its height to decide which textures to blend. For example, snow does not deposit on very steep slopes, and happens only at a certain height. (Download *.tga: [grass](HW3/textures/grass.tga), [rock](HW3/textures/rock.tga), [sand](HW3/textures/sand.tga), [snow](HW3/textures/snow.tga), [water](HW3/textures/water.tga))
+- surround your scene with a cube, and texture this cube to **color the sky** of your scene. [Here](HW3/textures/skybox.tga) [[Here]] it is a texture map you can use (you can find others online).
+
+## Advanced
+- **(easy)** use an OpenGL [**CubeMap**](https://www.opengl.org/wiki/Cubemap_Texture) to texture the sky and get rid of [artifacts](HW3/sky_artifacts.jpg) caused by discontinuities in the UV parameterization.
+- **(easy)** use a **normal map** texture to represent waves on your water (see [[this texture]]). You can overlap  multiple scaled copies of this texture and translated them over time to emulate a water effect (see [video](HW3/waves.mp4)).
+- **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. 
+- **(medium)** simulate the fact that reflections are affected by water movement by **distorting** the reflected image with a noise function (see [example](HW3/noisy_water.png)). 
+
+# Animation [[DRAFT]]
+## Basic 
+- implement a flymode camera (WASD control forward/back and strafe, while mouse controls direction) using keyboard and mouse
+
+## Advanced
+- **(easy)** implement an FPS camera (Z-position of camera is determined by local terrain height)
+- **(easy)** draw a 3D **bezier** curve in your scene
+- **(easy)** use bezier curves to animate a camera path (one for origin, for for at of lookAt matrix)
+- **(medium)** arc-length parameterize your camera curve, then use ease in/out to avoid abrupt starts/stops; concatenate multiple curves to show off your results. 
+- **(medium)** use a **displacement map** to offset the position of vertices for the water plane (over time). The displacement can be computed numerically, as waves are nothing but a summation of periodic functions. [[add tutorial link or video example here]]
+- **(medium)** implement and **arcball** camera controller (double click to center scene about the mouse)
+- **(medium)** make it **snow**! use particles and billboards to animate 3D snow  
+- **(hard++)** camera motion causes motion blur! implement **screen-space motion blur**
