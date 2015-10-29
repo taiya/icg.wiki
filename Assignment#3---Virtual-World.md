@@ -10,15 +10,14 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 # Geometry
 ![HW3/geometry.jpg](HW3/geometry.jpg)
 
-Be cautious about how you set up your textures and what texture formats you use. Default OpenGL textures are also clamped to [0, 1]. You likely want to use unbounded floating point textures, e.g., GLR32F for our height-map. Make sure to pick the right format with the correct number of parameters!
-
-## Basic
 - create a triangular **mesh** for a quad on z=0 (compute a ```float[]``` on CPU, then upload vertex array to GPU). You cannot reuse what I gave you to load a mesh from file. Create the vertex and index buffer manually, and use ```GL_PRIMITIVE_RESTART``` to create strips of triangles (one per row).
 - generate perlin noise on CPU and upload it to a texture ([[in the upcoming lab session]])
 - generate a **fBm** texture (read [this](HW3/musgrave_00.pdf) **tutorial** on fractal Brownian motion)
 - setup ModelViewProjection matrices (C++) to display your 3D scene
 - use your fBm texture as a **displacement** map for your mesh (vshader)
 - **color** terrain according to height (fshader, use a 1D texture)
+
+Be cautious about how you set up your textures and what texture formats you use. Default OpenGL textures are also clamped to [0, 1]. You likely want to use unbounded floating point textures, e.g., GLR32F for our height-map. Make sure to pick the right format with the correct number of parameters!
 
 ## Advanced
 - **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
@@ -37,7 +36,6 @@ For these advanced tasks, this textbook might also come useful to you:
 # Rendering [[DRAFT]]
 ![rendering](HW3/textures_terrain.jpg)
 
-## Basic
 - add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
 - use the tile-able textures (shown above) to **texture your terrain**. In the fshader you can use the normal of a fragment (slope of terrain) and its height to decide which textures to blend. For example, snow does not deposit on very steep slopes, and happens only at a certain height. (Download *.tga: [grass](HW3/textures/grass.tga), [rock](HW3/textures/rock.tga), [sand](HW3/textures/sand.tga), [snow](HW3/textures/snow.tga), [water](HW3/textures/water.tga))
 - surround your scene with a cube, and texture this cube to **color the sky** of your scene. [Here](HW3/textures/skybox.jpg) you can download a texture map (note it's a jpg to be converted to targa, you can find others online). You will have to write UV texture coordinates in your C++ code so to map faces of the cube to the correct portion of the image/texture.
@@ -49,7 +47,6 @@ For these advanced tasks, this textbook might also come useful to you:
 - **(medium)** simulate the fact that reflections are affected by water movement by **distorting** the reflected image with a noise function (see [example](HW3/noisy_water.png)). 
 
 # Animation [[DRAFT]]
-## Basic 
 - implement a flymode camera (WASD control forward/back and strafe, while mouse controls direction) using keyboard and mouse
 
 ## Advanced
