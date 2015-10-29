@@ -1,4 +1,4 @@
-![teaser](HW3/teaser.jpg)
+![HW3/teaser.jpg](HW3/teaser.jpg)
 
 You will use **procedural methods** to generate a virtual world. This goal can be subdivided into three parts:
 - geometry (procedural generation on either CPU or GPU)
@@ -8,7 +8,7 @@ You will use **procedural methods** to generate a virtual world. This goal can b
 The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. A real time world having a visual quality as shown in the teaser image above will award you an **A+**.
 
 # Geometry
-![teaser](HW3/geometry.png)
+![HW3/geometry.jpg](HW3/geometry.jpg)
 
 Be cautious about how you set up your textures and what texture formats you use. Default OpenGL textures are also clamped to [0, 1]. You likely want to use unbounded floating point textures, e.g., GLR32F for our height-map. Make sure to pick the right format with the correct number of parameters!
 
