@@ -22,9 +22,10 @@ Be cautious about how you set up your textures and what texture formats you use.
 ## Advanced
 - **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
 - **(easy)** use other combinations of noise functions to get more interesting terrains (see these examples for [**hybrid** multifractal](HW3/hybrid_multifractal.png) and [**ridged** multifractal](HW3/ridged_multifractal.png))
+ [[SUGGESTED]]
 - **(easy)** implement and experiment variations like **Simplex Noise** or **Worley Noise**
-- **(medium)** compute the fBm **noise on the GPU** (fshader + framebuffer)
 - **(medium)** use noise functions to generate clouds (and integrate participating media in fshader)
+- **(medium-hard)** compute the fBm **noise on the GPU** (fshader + framebuffer) and show how you can interactively change the parameters of the random generation [[SUGGESTED]]
 - **(hard)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
 - **(hard)** use L-systems to add **trees** to your terrain
 - **(hard++)** make an **infinite** terrain (generate new tiles on demand, require GPU noise)
@@ -34,7 +35,7 @@ Be cautious about how you set up your textures and what texture formats you use.
 For these advanced tasks, this textbook might also come useful to you:
 ```Texturing and Modeling, Third Edition: A Procedural Approach (The Morgan Kaufmann Series in Computer Graphics) 3rd Edition by David S. Ebert (Author), F. Kenton Musgrave (Author), Darwyn Peachey (Author), Ken Perlin (Author), Steve Worley (Author)```
 
-# Rendering [[DRAFT]]
+# Rendering
 ![rendering](HW3/textures_terrain.jpg)
 
 - add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
@@ -43,19 +44,19 @@ For these advanced tasks, this textbook might also come useful to you:
 
 ## Advanced
 - **(easy)** use an OpenGL [**CubeMap**](https://www.opengl.org/wiki/Cubemap_Texture) to texture the sky and get rid of [artifacts](HW3/sky_artifacts.jpg) caused by discontinuities in the UV parameterization.
-- **(easy)** use a **normal map** texture to represent waves on your water (see [[this texture]]). You can overlap  multiple scaled copies of this texture and translated them over time to emulate a water effect (see [video](HW3/waves.mp4)).
-- **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. 
+- **(easy)** use a **normal map** texture to represent waves on your water (see [[this texture]]). You can overlap  multiple scaled copies of this texture and translated them over time to emulate a water effect (see [video](HW3/waves.mp4)). [[SUGGESTED]]
+- **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. [[SUGGESTED]] 
 - **(medium)** simulate the fact that reflections are affected by water movement by **distorting** the reflected image with a noise function (see [example](HW3/noisy_water.png)). 
 
-# Animation [[DRAFT]]
+# Animation
 - implement a flymode camera (WASD control forward/back and strafe, while mouse controls direction) using keyboard and mouse
 
 ## Advanced
-- **(easy)** implement an FPS camera (Z-position of camera is determined by local terrain height)
-- **(easy)** draw a 3D **bezier** curve in your scene
-- **(easy)** use a bezier curve to **animate the camera** path (in the lookAt function, evaluate one bezier curve to know the position of your camera, and another to know what you are looking at)
-- **(medium)** parametrize your camera path with **arc-length** (i.e. uniform speed) and use **ease in/out** to avoid abrupt starts/stops; concatenate multiple curves to show off your virtual world. 
+- **(very easy)** draw a 3D **bezier** curve in your scene
+- **(easy)** use a bezier curve to **animate the camera** path (in the lookAt function, evaluate one bezier curve to know the position of your camera, and another to know what you are looking at) [[SUGGESTED]]
+- **(easy)** implement an FPS camera (Z-position of camera is determined by local terrain height) [[SUGGESTED]]
+- **(medium)** parametrize your camera path with **arc-length** (i.e. uniform speed) and use **ease in/out** to avoid abrupt starts/stops; concatenate multiple curves to show off your virtual world.
 - **(medium)** use a **displacement map** to offset the position of vertices for the water plane (over time). The displacement can be computed numerically, as waves are nothing but a summation of periodic functions. [[add tutorial link or video example here]]
 - **(medium)** implement and **arcball** camera controller (double click to center scene about the mouse)
-- **(medium)** make it **snow**! use particles and billboards to animate 3D snow  
+- **(medium)** make it **snow**! use particles and billboards to animate 3D snow
 - **(hard++)** camera motion causes motion blur! implement **screen-space motion blur**
