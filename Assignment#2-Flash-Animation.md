@@ -49,3 +49,13 @@ Let me know if you have anything you'd like to try but I forgot to mention.
 Simply pull from the  git repository, **use the introglsl folder as your starting point**. Note that your **laptop might not be compatible with OpenGL>=3.2**. The computers in the lab have already been tested, so **if** you want to use your own machine it is your responsibility to invest in getting the code framework up and running! Post related questions on the GitHub issue tracker... and help each other!!
 
 **Suggestion:** start the assignment by animating a few simple triangles (e.g. the wing of the bat can be approximated by triangles). Later you can replace these with Bezier curves, polygons and textures.
+
+## Marking Feedback
+
+- Most people said the difficult part is to get started with openGL. Once the program starts to give some result it is easier to keep building up. Also, because this assignment seems to be at the same time of mid-term exams, some students said they didn't spend the expected amount of time into doing it.
+
+- Because all students who did triangulation of Bezier curve did a specialized triangle fan for Bezier curve, no one did a real triangulation algorithm such as trapezoidal decomposition or ear-clipping, etc, that feature is marked as 2.5% instead of 5% in the total grade calculation.
+
+- Because all students who did particle effects just created many Quads by hand, no one is using geometry shader / sprites instancing, that feature is marked as 2% instead of 5% in the total grade calculation.
+
+- Those who correctly applied the Gaussian blur example, but without changing any shader code to do the convolution part get half the mark on the convolution feature.
