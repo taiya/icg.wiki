@@ -37,12 +37,11 @@ In this course there will be 4 coding based assignments. Assignments are to be d
 
 *Algorithms*, *performance* and *code design* will all contribute to your assignment grades. For some assignments, we will define a *minimum set of requirements*. An assignment which implements these features well will receive a grade of B. To get an A, you will need to improve the basic assignment in some way: new features, technical improvements, good design, better interaction, efficiency, etc. We will discuss possible improvements in class and on the assignment description. 
 
-|# |	Weight |	Assigned |	Due |	Topic |
+|# |	Weight |    Assigned |	Due |	Topic |
 |---|---|---|---|---|
-|1 |	15%  |	Mon. Week 0  |	Sun. of Week 3 | Simple ray tracing |
-|2 |	15%  |	Mon. Week 3  | Sun. of Week 6 |	Parametric curves and interaction |
-|3 |	15%  |	Mon. Week 6  |	Sun. of Week 9 | Shaders and procedural synthesis |
-|4 |	15%  |	Mon. Week 9  | Sun. of Week 12 | 3D viewing and shading |
+|1 |	15%  |	Wed. Week 1  |	Sun. of Week 3 | Ray Tracing (spheres, planes) |
+|2 |	15%  |	Wed. Week 4  | Sun. of Week 6 |	2D OpenGL (flash-like animation) |
+|2 |	30%  |	Mon. Week 9  | Sun. of Week 12 | 3D OpenGL (procedural terrain) |
 
 ## Exam
 There will be one final which will cover the theoretical material covered in lectures and readings. The final exam will be scheduled by the University during the examination period. **You must pass the final to pass the course.**
