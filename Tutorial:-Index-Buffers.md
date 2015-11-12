@@ -14,11 +14,11 @@ Assume you have a 4x4 grid, as follows:
 
 In vpoints you insert the vertex positions of your grid:
 ```
-vpoints[0] = vec3(-1,                -1);
-vpoints[1] = vec3(-1 + 1*block_size, -1);  
-vpoints[1] = vec3(-1 + 2*block_size, -1);  
+vpoints[ 0] = vec3(-1,                -1);
+vpoints[ 1] = vec3(-1 + 1*block_size, -1);  
+vpoints[ 2] = vec3(-1 + 2*block_size, -1);  
 ...
-vpoints[24] = vec3(+1,               +1);
+vpoints[16] = vec3(+1,               +1);
 ```
 
 Indices for the first row (and a bit of the second) will look as follows:
