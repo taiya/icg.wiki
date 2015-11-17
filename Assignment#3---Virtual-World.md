@@ -56,7 +56,7 @@ For these advanced tasks, this textbook might also come useful to you:
 - **(easy)** use a bezier curve to **animate the camera** path (in the lookAt function, evaluate one bezier curve to know the position of your camera, and another to know what you are looking at) [[SUGGESTED]]
 - **(easy)** implement an FPS camera (Z-position of camera is determined by local terrain height) [[SUGGESTED]]
 - **(medium)** parametrize your camera path with **arc-length** (i.e. uniform speed) and use **ease in/out** to avoid abrupt starts/stops; concatenate multiple curves to show off your virtual world.
-- **(medium)** use a **displacement map** to offset the position of vertices for the water plane (over time). The displacement can be computed numerically, as waves are nothing but a summation of periodic functions. [[add tutorial link or video example here]]
+- **(medium)** use a **displacement map** to offset the position of vertices for the water plane (over time). The displacement can be computed numerically, as waves are nothing but a summation of periodic functions; see [this chapter](http://http.developer.nvidia.com/GPUGems2/gpugems2_chapter18.html) from GPU Gems 2.
 - **(medium)** implement and **arcball** camera controller (double click to center scene about the mouse)
 - **(medium)** make it **snow**! use particles and billboards to animate 3D snow
 - **(hard++)** camera motion causes motion blur! implement **screen-space motion blur**
