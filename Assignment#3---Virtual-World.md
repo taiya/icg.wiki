@@ -47,7 +47,6 @@ For these advanced tasks, this textbook might also come useful to you:
 - **(easy)** use a **normal map** texture to represent waves on your water; see [this texture](HW3/textures/water.tga). You can overlap  multiple scaled copies of this texture and translated them over time to emulate a water effect (see [video](HW3/waves.mp4)). [[SUGGESTED]]
 - **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. [[SUGGESTED]] 
 - **(medium)** use a dudv-map (also called uv-displacement map) to create wave distortion of the reflection; see [this image](HW3/wave_distortion.jpg) for an example.   
-
 - **(medium)** simulate the fact that reflections are affected by water movement by **distorting** the reflected image with a noise function (see [example](HW3/noisy_water.png)). 
 
 # Animation
