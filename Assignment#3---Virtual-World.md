@@ -29,7 +29,7 @@ Be cautious about how you set up your textures and what texture formats you use.
 - **(hard)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
 - **(hard)** use L-systems to add **trees** to your terrain
 - **(hard++)** make an **infinite** terrain (generate new tiles on demand, require GPU noise)
-- **(suicidal)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
+- **(extreme)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
 - **(???)** let the instructor know if there is something different you'd like to try!
 
 For these advanced tasks, this textbook might also come useful to you:
