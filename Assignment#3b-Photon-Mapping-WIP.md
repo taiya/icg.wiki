@@ -16,9 +16,9 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - load and display the Cornell Box (start with basic rendering, just to get something on the screen).
     - The model can be downloaded here: http://graphics.cs.williams.edu/data/meshes.xml
     - There are many Cornell Box models included, including one with water, which is useful to demo caustics.
-- implement a basic ray-intersection acceleration method
+- implement a basic ray-intersection acceleration method.
     - suggestion: compute a bounding box for each object at load time, check for an intersection with bounding box before checking for an intersection with the object's triangles.
-- implement basic multi-threaded acceleration
+- implement basic multi-threaded acceleration of ray tracing.
     - suggestion: `#pragma omp parallel for` on your ray tracing loop.
 - implement improved supersampling by jittering your samples.
     - suggestion: Give each sample a random offset from the center of the pixel in the range [-1,+1].
@@ -32,6 +32,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy or BVH.
 - **(hard)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
     - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel, which can significantly accelerate intersecting a ray against a list of triangles.
+    - SSE intrinsics also include hardware implementations of common operations in graphics, like reciprocal square root.
     - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
     - See: http://stackoverflow.com/questions/1389712/getting-started-with-sse
 - **(hard++)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering.
