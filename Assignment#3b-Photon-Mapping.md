@@ -2,24 +2,23 @@
 
 *Teaser images from [1]*
 
-You will use photon mapping to improve the rendering of your ray tracer. This goal can be subdivided into three parts:
+You will use photon mapping to render a Cornell box with effects like caustics, light bleeding, and participating media. This goal can be subdivided into three parts:
 - ray tracing (implementing an efficient ray tracer)
 - photon mapping (implementing efficient storage/lookup of the photon map)
 - rendering (implementing new lighting effects using the photon map)
 
 The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B-**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. Renderings having a visual quality as shown in the teaser image above will award you an **A+**.
 
-# Geometry
+# Ray Tracing
 ![HW3/geometry.jpg](HW3/geometry.jpg)
 
-- create a triangular **mesh** for a quad on z=0 (compute a ```float[]``` on CPU, then upload vertex array to GPU). You cannot reuse what I gave you to load a mesh from file. Create the vertex and index buffer manually, and use ```GL_PRIMITIVE_RESTART``` to create strips of triangles (one per row).
-- generate perlin noise on CPU and upload it to a texture ([[in the upcoming lab session]])
-- generate a **fBm** texture (read [this](HW3/musgrave_00.pdf) **tutorial** on fractal Brownian motion)
-- setup ModelViewProjection matrices (C++) to display your 3D scene
-- use your fBm texture as a **displacement** map for your mesh (vshader)
-- **color** terrain according to height (fshader, use a 1D texture)
-
-Be cautious about how you set up your textures and what texture formats you use. Default OpenGL textures are also clamped to [0, 1]. You likely want to use unbounded floating point textures, e.g., GLR32F for our height-map. Make sure to pick the right format with the correct number of parameters!
+- load and display the Cornell Box.
+    - The model can be downloaded here: http://graphics.cs.williams.edu/data/meshes.xml
+    - There are many Cornell Box models included, including one with water, which is useful to demo caustics.
+- implement a basic ray-intersection acceleration method
+    - suggestion: compute a bounding box for each object at load time, check for an intersection with bounding box before checking for an intersection with the object's triangles.
+- implement basic multi-threaded acceleration
+    - suggestion: `#pragma omp parallel for` on your main loop over the image's rows
 
 ## Advanced
 - **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
@@ -34,10 +33,7 @@ Be cautious about how you set up your textures and what texture formats you use.
 - **(extreme)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
 - **(???)** let the instructor know if there is something different you'd like to try!
 
-For these advanced tasks, this textbook might also come useful to you:
-```Texturing and Modeling, Third Edition: A Procedural Approach (The Morgan Kaufmann Series in Computer Graphics) 3rd Edition by David S. Ebert (Author), F. Kenton Musgrave (Author), Darwyn Peachey (Author), Ken Perlin (Author), Steve Worley (Author)```
-
-# Rendering
+# Photon Mapping
 ![rendering](HW3/textures_terrain.jpg)
 
 - add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
@@ -50,7 +46,7 @@ For these advanced tasks, this textbook might also come useful to you:
 - **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. [[SUGGESTED]] 
 - **(medium)** simulate the fact that reflections are affected by water movement by *distorting* the reflected image with a noise function (see [example](HW3/noisy_water.png)); this is achieved with dudv-maps, also called uv displacement maps.
 
-# Animation
+# Rendering
 - implement a flymode camera (WASD control forward/back and strafe, while mouse controls direction) using keyboard and mouse
 
 ## Advanced
