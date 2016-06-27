@@ -66,7 +66,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 - implement direct illumination by tracing a ray to the lights in the scene and summing their illumination if the ray to the light is not in shadow.
 - implement specular reflections (ie. mirrors) by shooting a reflected ray.
-- implement indirect illumination and caustics by sampling the photon maps in a fixed radius around the point to be shaded.
+- implement indirect illumination and caustics by sampling the associated photon maps in a fixed radius around the point to be shaded.
 - filter the photon map samples using a cone filter
 
 ## Advanced
