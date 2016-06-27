@@ -49,12 +49,14 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - generate emitted photons (up to a specified number) randomly from a square-shaped area light at the top of the Cornell box.
 - use your ray tracer to simulate the path of the emitted photons as they bounce around the scene. At each intersection, use a random number to decide if the photon is reflected, transmitted, absorbed, based on material properties. Use the "Russian roulette" approach.
 - add a photon to your *photon map* data structure for every bounce of a photon on a non-specular material.
-- implement a debug visualization of the photons in your photon map, similar to the one in the image above. This can be done by projecting them on the screen by transforming the photon positions by the camera's world->view->projection matrix and transforming the resulting clip space position into its corresponding pixel location. Make sure you clip positions on or behind the near plane, or you'll get a division by zero or rear projection when dividing by w.
+- implement a debug visualization of the photons in your photon map, similar to the one in the image above. This can be done by computing the intersection of a line between the photon and the eye with the image plane.
 
 ## Advanced
 
 - **(easy or medium)** store the photons in a balanced kd-tree for faster retrieval during rendering. Bonus points for implementing your own balanced kd-tree. Note the tree only need to be balanced at the end of the photon mapping pass, before moving on to rendering.
 - **(easy)** tint the color of reflected photons by taking into account how the material absorbs or reflects the R G B spectra differently. For example, white light reflected on a red surface will reflect a red photon. This is used to implement diffuse inter-reflections (color bleeding).
+- **(medium)** improve the smoothness of the visualization of the photon map by blurring the points on the debug visualization.
+- **(medium)** allow multiple lights of different types in the scene, such as a point light or a directional light.
 - **(medium)** build a projection map to ensure your improve the chance that your photons are actually going to hit something rather than flying off into the void.
 - **(medium)** implement a separate caustic photon map, which stores photons that have been through at least one specular reflection before hitting a diffuse surface.
     - These photons should be generated in a separate pass, and the sampling should be biased towards shooting rays towards objects that produce caustics like glass and water (to get more accurate caustic light patterns).
@@ -62,16 +64,22 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 # Lighting
 
-- implement direct illumination by generating a list of random samples on the area light in the Cornell box and summing the illumination they contribute.
+- implement direct illumination by tracing a ray to the lights in the scene and summing their illumination if the ray to the light is not in shadow.
 - implement specular reflections (ie. mirrors) by shooting a reflected ray.
-- implement indirect illumination by sampling the photon map in a fixed radius around the point to be shaded.
+- implement indirect illumination and caustics by sampling the photon maps in a fixed radius around the point to be shaded.
+- filter the photon map samples using a cone filter
 
 ## Advanced
 
-- **(medium)** allow multiple lights of different types in the scene, such as a point light or a directional light.
+- **(easy)** use a gaussian filter instead of a cone filter for the photon map samples
+- **(medium)** implement soft shadows by generating random points on the surface of lights in the scene and averaging the accumulated illumination on the point where light is measured. Sample more powerful lights first to get a better result with fewer samples.
+- **(medium)** allow the view to be changed without recomputing the photon map (only the rendering pass is recomputed).
+    - consider caching photon map results to the filesystem. This will make it easier to iterate on renderer design without having to recompute the photon map every time. Just don't forget to invalidate your cache if you *do* need to recompute the photon map...
+- **(hard)** implement smoke/fog by using a volume photon map (see page 50 of [2]).
+- **(hard)** render the Cornell box with water in it, with proper caustic effects. Bonus points for rendering realistic-looking water (as a counter-example, the water on page 46 of [2] does **not** look realistic.)
 
 # References
 
 [1] - http://web.cs.wpi.edu/~emmanuel/courses/cs563/write_ups/zackw/photon_mapping/PhotonMapping.html (A good initial overview)
 
-[2] - https://graphics.stanford.edu/courses/cs348b-01/course8.pdf (A thorough introductory course on the topic) 
+[2] - https://graphics.stanford.edu/courses/cs348b-01/course8.pdf (A thorough introductory course on the topic. Looks intimidating as a 78 page pdf, but it's really only ~30 pages of explanation. The rest is images and references.) 
