@@ -12,7 +12,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 # Ray Tracing
 ![HW3/geometry.jpg](HW3/geometry.jpg)
 
-- load and display the Cornell Box.
+- load and display the Cornell Box (start with basic rendering, just to get something on the screen).
     - The model can be downloaded here: http://graphics.cs.williams.edu/data/meshes.xml
     - There are many Cornell Box models included, including one with water, which is useful to demo caustics.
 - implement a basic ray-intersection acceleration method
@@ -24,27 +24,18 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - implement a tent filter (aka. bilinear filter) on your supersamples to reduce noise.
 
 ## Advanced
+- **(easy)** store the resulting colors of your ray tracing as floating point values and output an HDR image using `stbi_write_hdr` from `stb_image_write.h`.
+- **(medium)** implement depth-of-field by simulating the intersection of your rays with a camera lens before intersecting them with the scene.
+- **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy.
 - **(medium)** use multi-jittered sampling with N-rooks to further improve the look of your supersampling, which improves performance by requiring fewer samples to get good results.
     - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
 - **(medium)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
-    - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel.
+    - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel, which can significantly accelerate intersecting a ray against a list of triangles.
     - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
     - See: http://stackoverflow.com/questions/1389712/getting-started-with-sse
 - **(hard)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering. Good talk on this topic: https://www.youtube.com/watch?v=iLHNF7SgVN4
     - tl;dr: split your rendering work recursively into regions on your screen. After each split, the current thread works on one half and puts the other half of the work on a task queue that other threads can pick up work from.
     - You may use a library like Intel TBB for this purpose. Bonus points for implementing your own.
-
-- **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
-- **(easy)** use other combinations of noise functions to get more interesting terrains (see these examples for [**hybrid** multifractal](HW3/hybrid_multifractal.png) and [**ridged** multifractal](HW3/ridged_multifractal.png))
- [[SUGGESTED]]
-- **(easy)** implement and experiment variations like **Simplex Noise** or **Worley Noise**
-- **(medium)** use noise functions to generate clouds (and integrate participating media in fshader)
-- **(medium-hard)** compute the fBm **noise on the GPU** (fshader + framebuffer) and show how you can interactively change the parameters of the random generation [[SUGGESTED]]
-- **(hard)** use **tessellation** shaders to render in a LOD fashion (requires OpenGL4)
-- **(hard)** use L-systems to add **trees** to your terrain
-- **(hard++)** make an **infinite** terrain (generate new tiles on demand, require GPU noise)
-- **(extreme)** rather than using a flat domain, do everything on a [**sphere**](HW3/sphere_terrain.png) (solid noise)
-- **(???)** let the instructor know if there is something different you'd like to try!
 
 # Photon Mapping
 ![rendering](HW3/textures_terrain.jpg)
