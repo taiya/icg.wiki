@@ -53,6 +53,11 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 ## Advanced
 
+- **(medium)** store the photons in a balanced kd-tree for faster retrieval during rendering. Bonus points for implementing your own balanced kd-tree. Note the tree only need to be balanced at the end of the photon mapping pass, before moving on to rendering.
+- **(medium)** implement a separate caustic photon map, which stores photons that have been through at least one specular reflection before hitting a diffuse surface.
+    - These photons should be generated in a separate pass, and the sampling should be biased towards shooting rays towards objects that produce caustics like glass and water (to get more accurate caustic light patterns).
+- **(hard)** implement a separate volume photon map, which takes into consideration the scattering and absorption of the medium through which the photons are traveling, which allows you to model the path of light as it travels through fog or smoke.
+
 # Lighting
 
 - implement direct illumination by generating a list of random samples on the area light in the Cornell box and summing the illumination they contribute.
