@@ -3,9 +3,9 @@
 *Teaser images from [1]*
 
 You will use photon mapping to render a Cornell box with effects like caustics, light bleeding, and participating media. This goal can be subdivided into three parts:
-- ray tracing (implementing an efficient ray tracer)
+- ray tracing (implementing an efficient ray tracer with enhanced sampling)
 - photon mapping (implementing efficient storage/lookup of the photon map)
-- rendering (implementing new lighting effects using the photon map)
+- lighting (implementing new lighting effects using the photon map)
 
 The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B-**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. Renderings having a visual quality as shown in the teaser image above will award you an **A+**.
 
@@ -50,7 +50,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - **(medium)** add **the mirroring effect of water** (screen-space reflections) to your scene; this is achieved by mirroring the camera position with respect to the water plane, render your scene in a framebuffer, and placing the texture back in a second step. You can also simulate refraction by blending the mirrored and non-mirrored images according to the incidence angle of your camera w.r.t. water. [[SUGGESTED]] 
 - **(medium)** simulate the fact that reflections are affected by water movement by *distorting* the reflected image with a noise function (see [example](HW3/noisy_water.png)); this is achieved with dudv-maps, also called uv displacement maps.
 
-# Rendering
+# Lighting
 - implement a flymode camera (WASD control forward/back and strafe, while mouse controls direction) using keyboard and mouse
 
 ## Advanced
