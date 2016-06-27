@@ -54,6 +54,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 ## Advanced
 
 - **(easy or medium)** store the photons in a balanced kd-tree for faster retrieval during rendering. Bonus points for implementing your own balanced kd-tree. Note the tree only need to be balanced at the end of the photon mapping pass, before moving on to rendering.
+- **(easy)** tint the color of reflected photons by taking into account how the material absorbs or reflects the R G B spectra differently. For example, white light reflected on a red surface will reflect a red photon. This is used to implement diffuse inter-reflections (color bleeding).
 - **(medium)** build a projection map to ensure your improve the chance that your photons are actually going to hit something rather than flying off into the void.
 - **(medium)** implement a separate caustic photon map, which stores photons that have been through at least one specular reflection before hitting a diffuse surface.
     - These photons should be generated in a separate pass, and the sampling should be biased towards shooting rays towards objects that produce caustics like glass and water (to get more accurate caustic light patterns).
