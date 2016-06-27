@@ -30,12 +30,12 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
     - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
 - **(easy)** implement depth-of-field by simulating the intersection of your rays with a camera lens before intersecting them with the scene.
 - **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy or BVH.
-- **(hard)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
+- **(medium)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
     - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel, which can significantly accelerate intersecting a ray against a list of triangles.
     - SSE intrinsics also include hardware implementations of common operations in graphics, like reciprocal square root.
     - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
     - See: http://stackoverflow.com/questions/1389712/getting-started-with-sse
-- **(hard++)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering.
+- **(hard)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering.
     - Good talk on this topic: https://www.youtube.com/watch?v=iLHNF7SgVN4
     - tl;dr: subdivide your rendering work recursively into tasks. After each subdivision, the current thread works on one half of the work and puts the other half of the work on a task queue that other threads can pick up work from.
     - You may use a library like Intel TBB for this purpose (https://www.threadingbuildingblocks.org/).
