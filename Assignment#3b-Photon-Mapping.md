@@ -1,4 +1,4 @@
-![HW3b/teaser.jpg](HW3b/teaser.jpg)
+![teaser](HW3b/teaser.jpg)
 
 *Teaser images from [1]*
 
@@ -28,16 +28,18 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy.
 - **(medium)** use multi-jittered sampling with N-rooks to further improve the look of your supersampling, which improves performance by requiring fewer samples to get good results.
     - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
-- **(medium)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
+- **(hard)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
     - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel, which can significantly accelerate intersecting a ray against a list of triangles.
     - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
     - See: http://stackoverflow.com/questions/1389712/getting-started-with-sse
-- **(hard)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering. Good talk on this topic: https://www.youtube.com/watch?v=iLHNF7SgVN4
+- **(hard++)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering. Good talk on this topic: https://www.youtube.com/watch?v=iLHNF7SgVN4
     - tl;dr: split your rendering work recursively into regions on your screen. After each split, the current thread works on one half and puts the other half of the work on a task queue that other threads can pick up work from.
     - You may use a library like Intel TBB for this purpose. Bonus points for implementing your own.
 
 # Photon Mapping
-![rendering](HW3/textures_terrain.jpg)
+![photon mapping](HW3b/photonvis.png)
+
+*photon visualization from http://www.cs.mtu.edu/~shene/PUBLICATIONS/2005/photon.pdf*
 
 - add **diffuse shading** to your terrain (you have to compute per fragment normal by finite differences on the texture that displaced the terrain)
 - use the tile-able textures (shown above) to **texture your terrain**. In the fshader you can use the normal of a fragment (slope of terrain) and its height to decide which textures to blend. For example, snow does not deposit on very steep slopes, and happens only at a certain height. (Download *.tga: [grass](HW3/textures/grass.tga), [rock](HW3/textures/rock.tga), [sand](HW3/textures/sand.tga), [snow](HW3/textures/snow.tga), [water](HW3/textures/water.tga))
