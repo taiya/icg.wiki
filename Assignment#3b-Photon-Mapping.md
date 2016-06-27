@@ -18,9 +18,20 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - implement a basic ray-intersection acceleration method
     - suggestion: compute a bounding box for each object at load time, check for an intersection with bounding box before checking for an intersection with the object's triangles.
 - implement basic multi-threaded acceleration
-    - suggestion: `#pragma omp parallel for` on your main loop over the image's rows
+    - suggestion: `#pragma omp parallel for` on your ray tracing loop.
+- implement improved supersampling by jittering your samples.
+    - suggestion: Give each sample a random offset from the center of the pixel in the range [-1,+1].
+- implement a tent filter (aka. bilinear filter) on your supersamples to reduce noise.
 
 ## Advanced
+- **(medium)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
+    - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel.
+    - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
+    - See: http://stackoverflow.com/questions/1389712/getting-started-with-sse
+- **(hard)** use a work-stealing scheduler to better leverage multi-core CPUs. This dynamic scheduling algorithm will allow more CPU cores to be focused on complicated regions of your rendering. Good talk on this topic: https://www.youtube.com/watch?v=iLHNF7SgVN4
+    - tl;dr: split your rendering work recursively into regions on your screen. After each split, the current thread works on one half and puts the other half of the work on a task queue that other threads can pick up work from.
+    - You may use a library like Intel TBB for this purpose. Bonus points for implementing your own.
+
 - **(very easy)** use [**ImGUI**](https://github.com/ocornut/imgui) to control the parameters of your program 
 - **(easy)** use other combinations of noise functions to get more interesting terrains (see these examples for [**hybrid** multifractal](HW3/hybrid_multifractal.png) and [**ridged** multifractal](HW3/ridged_multifractal.png))
  [[SUGGESTED]]
