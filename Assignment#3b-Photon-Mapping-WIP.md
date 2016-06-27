@@ -72,6 +72,6 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 # References
 
-[1] - http://web.cs.wpi.edu/~emmanuel/courses/cs563/write_ups/zackw/photon_mapping/PhotonMapping.html
+[1] (A good initial overview) - http://web.cs.wpi.edu/~emmanuel/courses/cs563/write_ups/zackw/photon_mapping/PhotonMapping.html
 
-[2] - https://graphics.stanford.edu/courses/cs348b-01/course8.pdf
+[2] (A through introductory course on the topic) - https://graphics.stanford.edu/courses/cs348b-01/course8.pdf
