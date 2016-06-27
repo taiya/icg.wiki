@@ -24,6 +24,8 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - implement a tent filter (aka. bilinear filter) on your supersamples to reduce noise.
 
 ## Advanced
+- **(medium)** use multi-jittered sampling with N-rooks to further improve the look of your supersampling, which improves performance by requiring fewer samples to get good results.
+    - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
 - **(medium)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
     - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel.
     - Be sure to compile for x64 (rather than x86/Win32) to make your life easier (wrt. data alignment).
