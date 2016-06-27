@@ -1,5 +1,7 @@
 ![HW3b/teaser.jpg](HW3b/teaser.jpg)
 
+*Teaser images from [1]*
+
 You will use photon mapping to improve the rendering of your ray tracer. This goal can be subdivided into three parts:
 - ray tracing (implementing an efficient ray tracer)
 - photon mapping (implementing efficient storage/lookup of the photon map)
@@ -60,3 +62,9 @@ For these advanced tasks, this textbook might also come useful to you:
 - **(medium)** implement and **arcball** camera controller (double click to center scene about the mouse)
 - **(medium)** make it **snow**! use particles and billboards to animate 3D snow
 - **(hard++)** camera motion causes motion blur! implement **screen-space motion blur**
+
+# References
+
+[1] - http://web.cs.wpi.edu/~emmanuel/courses/cs563/write_ups/zackw/photon_mapping/PhotonMapping.html
+
+[2] - https://graphics.stanford.edu/courses/cs348b-01/course8.pdf
