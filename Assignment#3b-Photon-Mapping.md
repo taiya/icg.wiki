@@ -10,7 +10,6 @@ You will use photon mapping to render a Cornell box with effects like caustics, 
 The sub-tasks in these three parts are subdivided into two categories: basic and advanced. Tasks in the Basic category will allow you to obtain a **B-**. The advanced tasks can be used to improve your grade and  **difficulty** is annotated in parenthesis beside each item. Renderings having a visual quality as shown in the teaser image above will award you an **A+**.
 
 # Ray Tracing
-![HW3/geometry.jpg](HW3/geometry.jpg)
 
 - load and display the Cornell Box (start with basic rendering, just to get something on the screen).
     - The model can be downloaded here: http://graphics.cs.williams.edu/data/meshes.xml
