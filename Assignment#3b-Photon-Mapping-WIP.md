@@ -26,7 +26,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - **(very easy)** store the resulting colors of your ray tracing as floating point values and output an HDR image using `stbi_write_hdr` from `stb_image_write.h`.
 - **(easy)** use multi-jittered sampling with N-rooks to further improve the look of your supersampling, which improves performance by requiring fewer samples to get good results.
     - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
-- **(medium)** implement depth-of-field by simulating the intersection of your rays with a camera lens before intersecting them with the scene.
+- **(easy)** implement depth-of-field by simulating the intersection of your rays with a camera lens before intersecting them with the scene.
 - **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy or BVH.
 - **(hard)** use SSE intrinsics from `<xmmintrin.h>` to speed up your intersection tests.
     - SSE intrinsics are built-in functions that allow you to perform 4 floating point or integer instructions in parallel. You can use this to, for example, compute the ray intersection of 4 triangles in parallel, which can significantly accelerate intersecting a ray against a list of triangles.
