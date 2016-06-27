@@ -1,4 +1,4 @@
-![HWPM/teaser.jpg](HWPM/teaser.jpg)
+![HW3b/teaser.jpg](HW3b/teaser.jpg)
 
 You will use photon mapping to improve the rendering of your ray tracer. This goal can be subdivided into three parts:
 - ray tracing (implementing an efficient ray tracer)
