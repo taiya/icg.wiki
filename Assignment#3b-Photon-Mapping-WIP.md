@@ -44,10 +44,10 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 # Photon Mapping
 ![photon mapping](HW3b/photonvis.png)
 
-*photon visualization from http://www.cs.mtu.edu/~shene/PUBLICATIONS/2005/photon.pdf*
+*photon visualization from [2]*
 
 - generate emitted photons (up to a specified number) randomly from a square-shaped area light at the top of the Cornell box.
-- use your ray tracer to simulate the path of the emitted photons as they bounce around the scene. At each intersection, use a random number to decide if the photon is absorbed or reflected.
+- use your ray tracer to simulate the path of the emitted photons as they bounce around the scene. At each intersection, use a random number to decide if the photon is reflected, transmitted, absorbed, based on material properties. Use the "Russian roulette" approach.
 - add a photon to your *photon map* data structure for every bounce of a photon on a non-specular material.
 - implement a debug visualization of the photons in your photon map, similar to the one in the image above. This can be done by projecting them on the screen by transforming the photon positions by the camera's world->view->projection matrix and transforming the resulting clip space position into its corresponding pixel location. Make sure you clip positions on or behind the near plane, or you'll get a division by zero or rear projection when dividing by w.
 
@@ -55,7 +55,13 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 # Lighting
 
+- implement direct illumination by generating a list of random samples on the area light in the Cornell box and summing the illumination they contribute.
+- implement specular reflections (ie. mirrors) by shooting a reflected ray.
+- implement indirect illumination by sampling the photon map in a fixed radius around the point to be shaded.
+
 ## Advanced
+
+- **(medium)** allow multiple lights of different types in the scene, such as a point light or a directional light.
 
 # References
 
