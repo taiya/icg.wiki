@@ -75,6 +75,8 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 - **(medium)** implement soft shadows by generating random points on the surface of lights in the scene and averaging the accumulated illumination on the point where light is measured. Sample more powerful lights first to get a better result with fewer samples.
 - **(medium)** allow the view to be changed without recomputing the photon map (only the rendering pass is recomputed).
     - consider caching photon map results to the filesystem. This will make it easier to iterate on renderer design without having to recompute the photon map every time. Just don't forget to invalidate your cache if you *do* need to recompute the photon map...
+- **(medium)** use a final gathering step to improve the look of indirect illumination. To do this, compute indirect illumination by shooting rays from the first point of intersection and computing the photon map's illumination at those locations. This will give much smoother indirect illumination.
+- **(medium)** you might notice indirect illumination varies smoothly along surfaces. Leverage this spatial coherency by implementing irradiance caching.
 - **(hard)** implement smoke/fog by using a volume photon map (see page 50 of [2]).
 - **(hard)** render the Cornell box with water in it, with proper caustic effects. Bonus points for rendering realistic-looking water (as a counter-example, the water on page 46 of [2] does **not** look realistic.)
 
