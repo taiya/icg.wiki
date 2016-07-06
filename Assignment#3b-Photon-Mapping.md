@@ -31,6 +31,15 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
     - See this Pixar paper: http://graphics.pixar.com/library/MultiJitteredSampling/paper.pdf
 - **(easy)** implement depth-of-field by simulating the intersection of your rays with a camera lens before intersecting them with the scene.
 - **(easy)** implement world-space transformations of your objects, eg. moving spheres around with transformation matrix calculations. Tip: transforming an object is equivalent to doing the inverse transform on the ray. See chapter 10.8: https://www.cs.utah.edu/~shirley/books/fcg2/rt.pdf
+- **(medium)** Improve your cornell box rendering by having the following objects inside the box:
+    - a cube
+    - a matte sphere
+    - a reflective sphere
+    - a transparent refractive sphere
+    - an area light source with a relatively large surface area (eg: on the ceiling)
+    - a soft shadow effect (from the area lights)
+    - *note*: these requirements may conflict with photon mapping rendering features.
+- **(medium)** implement constructive solid geometry (CSG) modeling using the intersection of half-spaces. For example, a cube can be built as the intersection of 6 half-spaces.
 - **(medium)** improve the capabilities of your world-space transformation by building a scene graph. This should allow objects to be placed relative to a parent object.
 - **(medium)** improve the performance of your ray tracer by recursively subdividing the lists of triangles of objects and intersecting a whole subdivision's bounding box before testing any of the triangles inside it. This is known as a bounding volume hierarchy or BVH.
     - Alternatively, accelerate your ray-intersection tests by implementing a uniform space subdivision. Split your screen into a 3D grid, and store the list of objects in every grid location. After that, only test your ray against objects that overlap the grid locations that the ray intersects.
