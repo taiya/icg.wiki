@@ -12,7 +12,7 @@ The sub-tasks in these three parts are subdivided into two categories: basic and
 
 - create a triangular **mesh** for a quad on z=0 (compute a ```float[]``` on CPU, then upload vertex array to GPU). You cannot reuse what I gave you to load a mesh from file. Create the vertex and index buffer manually, and use ```GL_PRIMITIVE_RESTART``` to create strips of triangles (one per row).
 - generate perlin noise on CPU and upload it to a texture ([[in the upcoming lab session]])
-- generate a **fBm** texture (read [this](HW3a/musgrave_00.pdf) **tutorial** on fractal Brownian motion)
+- generate a **fBm** texture (read [this](HW3a/musgrave_00.pdf) **tutorial** on fractional Brownian motion)
 - setup ModelViewProjection matrices (C++) to display your 3D scene
 - use your fBm texture as a **displacement** map for your mesh (vshader)
 - **color** terrain according to height (fshader, use a 1D texture)
